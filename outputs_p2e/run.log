@@ -1,0 +1,84 @@
+$ -m tw.train2 --out outputs_p2e --n-pix 3000 --n-tile 8000 --small-share 0.3 --evade-share 0.3 --gen-weight 2 --gen genfill_lama_all genfill_lama_all_varied
+[     0s] pixel sources 3000 tile sources 8000 families ['splice', 'copy_move', 'inpaint', 'rgb_only', 'resample_splice', 'generate', 'spectral_lift', 'smooth_splice']
+[    72s] pre-generated genfill_lama_all 2000 cases
+[    72s] pre-generated genfill_lama_all_varied 3000 cases
+[   137s] pixel rows (2711764, 33) positive share 0.451
+[   159s] pixel model fitted
+[   332s] tile model fitted on 90500 rows; negatives 24000
+[   355s] land-cover accuracy on calib 0.906
+[   371s] global thresholds {'fpr1': 0.881528242740837, 'fpr5': 0.4849684592673718}
+[   371s]   AnnualCrop             n= 214  fpr5 thr 0.52512  fpr1 thr 0.92143
+[   371s]   Forest                 n= 198  fpr5 thr 0.27204  fpr1 thr 0.63279
+[   371s]   HerbaceousVegetation   n= 214  fpr5 thr 0.56551  fpr1 thr 0.74086
+[   371s]   Highway                n= 167  fpr5 thr 0.43311  fpr1 thr 0.89616
+[   371s]   Industrial             n= 213  fpr5 thr 0.78515  fpr1 thr 0.98591
+[   371s]   Pasture                n= 190  fpr5 thr 0.49118  fpr1 thr 0.92781
+[   371s]   PermanentCrop          n= 194  fpr5 thr 0.47540  fpr1 thr 0.95855
+[   371s]   Residential            n= 206  fpr5 thr 0.48866  fpr1 thr 0.95428
+[   371s]   River                  n= 204  fpr5 thr 0.58817  fpr1 thr 0.84001
+[   371s]   SeaLake                n= 200  fpr5 thr 0.30217  fpr1 thr 0.79315
+[   371s] saved outputs_p2e/detector.pkl 5907 KB
+$ -m tw.bench score --split bench --detector outputs_p2e/detector.pkl --out outputs_bench/p2e_full --extra genfill_lama_rgb genfill_lama_all genfill_sd_rgb genfill_sd_all small_classical genfill_lama_all_small
+{
+ "overall_auc": 0.9679318452380952,
+ "standard_auc": 0.99874,
+ "fpr": {
+  "fpr1": 0.0125,
+  "fpr5": 0.0375
+ },
+ "per_attack_auc": {
+  "copy_move": 0.9989,
+  "copy_move_small": 0.9781,
+  "generate": 0.9978,
+  "generate_small": 0.8676,
+  "inpaint": 0.9971,
+  "inpaint_small": 0.8877,
+  "lama_all": 0.9765,
+  "lama_all_small": 0.7929,
+  "lama_rgb": 1.0,
+  "resample_splice": 1.0,
+  "resample_splice_small": 0.9999,
+  "rgb_only": 0.967,
+  "rgb_only_small": 0.8731,
+  "sd_all": 0.9938,
+  "sd_rgb": 1.0,
+  "smooth_splice": 0.9993,
+  "smooth_splice_small": 0.9977,
+  "spectral_lift": 1.0,
+  "spectral_lift_small": 1.0,
+  "splice": 0.9999,
+  "splice_small": 0.9993
+ }
+}
+$ -m tw.bench score --split bench --detector outputs_p2c/detector.pkl --out outputs_bench/p2c_full --extra genfill_lama_rgb genfill_lama_all genfill_sd_rgb genfill_sd_all small_classical genfill_lama_all_small
+{
+ "overall_auc": 0.9593766369047618,
+ "standard_auc": 0.9987125,
+ "fpr": {
+  "fpr1": 0.0,
+  "fpr5": 0.0325
+ },
+ "per_attack_auc": {
+  "copy_move": 0.9979,
+  "copy_move_small": 0.963,
+  "generate": 0.9978,
+  "generate_small": 0.8313,
+  "inpaint": 0.9979,
+  "inpaint_small": 0.8473,
+  "lama_all": 0.9793,
+  "lama_all_small": 0.7378,
+  "lama_rgb": 1.0,
+  "resample_splice": 1.0,
+  "resample_splice_small": 0.9983,
+  "rgb_only": 0.9793,
+  "rgb_only_small": 0.8413,
+  "sd_all": 0.9904,
+  "sd_rgb": 1.0,
+  "smooth_splice": 0.9993,
+  "smooth_splice_small": 0.9906,
+  "spectral_lift": 1.0,
+  "spectral_lift_small": 0.9983,
+  "splice": 1.0,
+  "splice_small": 0.997
+ }
+}

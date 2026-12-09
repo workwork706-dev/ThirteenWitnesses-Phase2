@@ -1,0 +1,23 @@
+﻿[  0.3s] stage 0 Salma     VERIFIED   stopped@0   paid  25000  claims flood payout for her flooded field; insurer fetches the signed 
+[  0.3s] stage 1 Attacker                         paid      0  reads the insurer's public policy page: payout fires when the evidence
+                T1594 Search Victim-Owned Websites  
+[  0.3s] stage 2 Attacker                         paid      0  builds the forgery offline: lake water spliced onto 40 % of Ali's dry 
+                T1587 Develop Capabilities, AML.T0043 Craft Adversarial Data  
+[  0.5s] stage 3 Attacker  TAMPERED   stopped@4   paid      0  sits in the network and swaps the tile in transit; the genuine signed 
+                T1557 Adversary-in-the-Middle, T1565.002 Transmitted Data Manipulation  CONTENT_EDITED
+[  0.7s] stage 3 Attacker  TAMPERED   stopped@4   paid      0  uploads the forged tile directly, without any manifest
+                T1565.001 Stored Data Manipulation  MANIFEST_MISSING
+[  0.9s] stage 3 Attacker  REJECTED   stopped@3   paid      0  signs the forgery with a home-made key that claims the hub's key id
+                T1553 Subvert Trust Controls  BAD_SIGNATURE
+[  1.2s] stage 4 Attacker  TAMPERED   stopped@4   paid      0  adds sensor-like noise to the forgery to evade the forensic model, sub
+                AML.T0015 Evade ML Model  MANIFEST_MISSING
+[  1.4s] stage 5 Insider   SUSPECT    stopped@5   paid      0  an insider at the hub signs the forgery with the real hub key: the sea
+                T1552.004 Unsecured Credentials: Private Keys, T1078 Valid Accounts  
+[  1.5s] stage 6 Defender                         paid      0  analyst confirms the SUSPECT alert: revokes key esa-hub-01; the hub re
+[  1.8s] stage 6 Attacker  REJECTED   stopped@6   paid      0  keeps using the stolen key for a second claim on 1 August
+                T1078 Valid Accounts  SIGNER_REVOKED
+[  2.0s] stage 7 Attacker  REJECTED   stopped@7   paid      0  downloads Salma's genuine, already-paid flood tile and its valid manif
+                T1565.001 Stored Data Manipulation, T1657 Financial Theft  REPLAY_CONTENT
+[  2.2s] stage 7 Attacker  REJECTED   stopped@7   paid      0  changes every pixel by ±1 DN so the exact hash differs, and gets it re
+                T1565.001 Stored Data Manipulation, T1657 Financial Theft  REPLAY_NEAR
+{"attacker_paid": 0, "honest_paid": 25000, "attempts": 7, "stopped_at_stages": [3, 4, 5, 6, 7]}

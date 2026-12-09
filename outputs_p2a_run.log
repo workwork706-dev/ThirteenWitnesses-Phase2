@@ -1,0 +1,47 @@
+﻿[     4s] pool (5400, 13, 64, 64) classes ['AnnualCrop', 'Forest', 'HerbaceousVegetation', 'Highway', 'Industrial', 'Pasture', 'PermanentCrop', 'Residential', 'River', 'SeaLake'] split sizes [250, 250, 200, 400]
+python.exe : D:\CIS - GRSS\thirteen-witnesses-p2\tw\attacks.py:70: RuntimeWarning: invalid value encountered in divide
+At line:1 char:412
++ ... ERED = "1"; & "D:\CIS - GRSS\thirteen-witnesses\.venv\Scripts\python. ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\CIS - GRSS\t...tered in divide:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  u8 = ((band - lo) / (hi - lo) * 255).astype(np.uint8)
+D:\CIS - GRSS\thirteen-witnesses-p2\tw\attacks.py:70: RuntimeWarning: invalid value encountered in cast
+  u8 = ((band - lo) / (hi - lo) * 255).astype(np.uint8)
+[   121s] pixel-train maps 1250
+[   142s] pixel model fitted
+D:\CIS - GRSS\thirteen-witnesses-p2\tw\attacks.py:70: RuntimeWarning: invalid value encountered in divide
+  u8 = ((band - lo) / (hi - lo) * 255).astype(np.uint8)
+D:\CIS - GRSS\thirteen-witnesses-p2\tw\attacks.py:70: RuntimeWarning: invalid value encountered in cast
+  u8 = ((band - lo) / (hi - lo) * 255).astype(np.uint8)
+[   327s] tile model fitted on 1250
+[   349s] thresholds {'fpr1': 0.999558775552113, 'fpr5': 0.9836212435279799}
+[   351s] test 0
+[   405s] test 50
+[   460s] test 100
+[   517s] test 150
+[   579s] test 200
+[   644s] test 250
+[   705s] test 300
+[   762s] test 350
+[   816s] test done 3600
+[  1044s] laundering done 1920
+[  1071s] saved outputs_p2a\results.json
+{
+ "overall_auc": 0.975097265625,
+ "standard_scenario_auc": 0.9691756250000001,
+ "heldout_auc": 0.9640281249999999,
+ "fpr_clean": {
+  "fpr1": 0.005,
+  "fpr5": 0.0275
+ },
+ "cost": {
+  "latency_ms_mean": 108.34409799979767,
+  "latency_ms_p95": 136.16980999613585,
+  "rss_mb": 340.77734375,
+  "model_kb": 1384.9990234375,
+  "cpu": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+  "threads": 8
+ }
+}

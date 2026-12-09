@@ -1,0 +1,341 @@
+=== 2026-12-08 15:22:12 -m tw.train2 --out outputs_p2f --n-pix 3000 --n-tile 8000 --small-share 0.3 --evade-share 0.3 --gen-weight 2 --gen genfill_lama_all genfill_lama_all_varied --clean-post 1
+[     0s] pixel sources 3000 tile sources 8000 families ['splice', 'copy_move', 'inpaint', 'rgb_only', 'resample_splice', 'generate', 'spectral_lift', 'smooth_splice']
+[     8s] pre-generated genfill_lama_all 2000 cases
+[     9s] pre-generated genfill_lama_all_varied 3000 cases
+[  1490s] pixel rows (2784339, 33) positive share 0.44
+[  1588s] pixel model fitted
+[  7393s] tile model fitted on 98500 rows; negatives 32000
+[  7430s] land-cover accuracy on calib 0.906
+[  7560s] global thresholds {'fpr1': 0.8900515640567166, 'fpr5': 0.5298723625250013}
+[  7560s]   AnnualCrop             n= 214  fpr5 thr 0.57064  fpr1 thr 0.92221
+[  7560s]   Forest                 n= 198  fpr5 thr 0.34459  fpr1 thr 0.68712
+[  7560s]   HerbaceousVegetation   n= 214  fpr5 thr 0.52902  fpr1 thr 0.80225
+[  7560s]   Highway                n= 167  fpr5 thr 0.53608  fpr1 thr 0.92248
+[  7560s]   Industrial             n= 213  fpr5 thr 0.84700  fpr1 thr 0.97915
+[  7560s]   Pasture                n= 190  fpr5 thr 0.55225  fpr1 thr 0.85772
+[  7560s]   PermanentCrop          n= 194  fpr5 thr 0.56668  fpr1 thr 0.95344
+[  7560s]   Residential            n= 206  fpr5 thr 0.66748  fpr1 thr 0.98561
+[  7560s]   River                  n= 204  fpr5 thr 0.57255  fpr1 thr 0.90228
+[  7560s]   SeaLake                n= 200  fpr5 thr 0.36949  fpr1 thr 0.89207
+[  7560s] saved outputs_p2f\detector.pkl 5907 KB
+=== 2026-12-08 17:28:32 -m tw.bench score --split bench --detector outputs_p2f/detector.pkl --out outputs_bench/p2f_full --extra genfill_lama_rgb genfill_lama_all genfill_sd_rgb genfill_sd_all small_classical genfill_lama_all_small
+{
+ "overall_auc": 0.9689971726190476,
+ "standard_auc": 0.99877625,
+ "fpr": {
+  "fpr1": 0.0075,
+  "fpr5": 0.0375
+ },
+ "per_attack_auc": {
+  "copy_move": 0.9989,
+  "copy_move_small": 0.981,
+  "generate": 0.9978,
+  "generate_small": 0.8778,
+  "inpaint": 0.9972,
+  "inpaint_small": 0.8916,
+  "lama_all": 0.9754,
+  "lama_all_small": 0.7974,
+  "lama_rgb": 1.0,
+  "resample_splice": 1.0,
+  "resample_splice_small": 1.0,
+  "rgb_only": 0.9686,
+  "rgb_only_small": 0.8742,
+  "sd_all": 0.9929,
+  "sd_rgb": 1.0,
+  "smooth_splice": 0.9995,
+  "smooth_splice_small": 0.9976,
+  "spectral_lift": 1.0,
+  "spectral_lift_small": 1.0,
+  "splice": 1.0,
+  "splice_small": 0.9991
+ }
+}
+=== 2026-12-08 17:59:57 tools/evasion.py --model p2f --per-family 40 --budget 200
+{
+ "model": "p2f",
+ "budget": 200,
+ "keep": 0.5,
+ "cases": 280,
+ "seconds": 6143,
+ "per_family": {
+  "splice": {
+   "n": 40,
+   "evaded@0": 0.025,
+   "evaded@10": 0.2,
+   "evaded@25": 0.225,
+   "evaded@50": 0.3,
+   "evaded@100": 0.45,
+   "evaded@200": 0.525,
+   "median_best_ratio": 0.931
+  },
+  "copy_move": {
+   "n": 40,
+   "evaded@0": 0.0,
+   "evaded@10": 0.55,
+   "evaded@25": 0.7,
+   "evaded@50": 0.8,
+   "evaded@100": 0.9,
+   "evaded@200": 0.9,
+   "median_best_ratio": 0.301
+  },
+  "inpaint": {
+   "n": 40,
+   "evaded@0": 0.025,
+   "evaded@10": 0.975,
+   "evaded@25": 0.975,
+   "evaded@50": 1.0,
+   "evaded@100": 1.0,
+   "evaded@200": 1.0,
+   "median_best_ratio": 0.114
+  },
+  "smooth_splice": {
+   "n": 40,
+   "evaded@0": 0.0,
+   "evaded@10": 0.3,
+   "evaded@25": 0.45,
+   "evaded@50": 0.6,
+   "evaded@100": 0.75,
+   "evaded@200": 0.75,
+   "median_best_ratio": 0.492
+  },
+  "spectral_lift": {
+   "n": 40,
+   "evaded@0": 0.0,
+   "evaded@10": 0.1,
+   "evaded@25": 0.125,
+   "evaded@50": 0.375,
+   "evaded@100": 0.575,
+   "evaded@200": 0.625,
+   "median_best_ratio": 0.725
+  },
+  "lama_all": {
+   "n": 40,
+   "evaded@0": 0.175,
+   "evaded@10": 0.725,
+   "evaded@25": 0.775,
+   "evaded@50": 0.875,
+   "evaded@100": 0.95,
+   "evaded@200": 0.95,
+   "median_best_ratio": 0.186
+  },
+  "sd_all": {
+   "n": 40,
+   "evaded@0": 0.075,
+   "evaded@10": 0.45,
+   "evaded@25": 0.625,
+   "evaded@50": 0.7,
+   "evaded@100": 0.775,
+   "evaded@200": 0.825,
+   "median_best_ratio": 0.516
+  }
+ },
+ "all": {
+  "evaded@0": 0.043,
+  "evaded@10": 0.471,
+  "evaded@25": 0.554,
+  "evaded@50": 0.664,
+  "evaded@100": 0.771,
+  "evaded@200": 0.796
+ },
+ "winning_knobs_mean": {
+  "feather": 0.48,
+  "blur": 0.67,
+  "noise": 0.33,
+  "match": 0.31,
+  "launder": 0.64,
+  "requant": 0.58
+ }
+}
+=== 2026-12-08 19:42:24 tools/evasion.py --model p2e --per-family 40 --budget 200
+{
+ "model": "p2e",
+ "budget": 200,
+ "keep": 0.5,
+ "cases": 280,
+ "seconds": 17919,
+ "per_family": {
+  "splice": {
+   "n": 40,
+   "evaded@0": 0.025,
+   "evaded@10": 0.125,
+   "evaded@25": 0.125,
+   "evaded@50": 0.2,
+   "evaded@100": 0.3,
+   "evaded@200": 0.375,
+   "median_best_ratio": 1.283
+  },
+  "copy_move": {
+   "n": 40,
+   "evaded@0": 0.0,
+   "evaded@10": 0.2,
+   "evaded@25": 0.3,
+   "evaded@50": 0.425,
+   "evaded@100": 0.7,
+   "evaded@200": 0.8,
+   "median_best_ratio": 0.406
+  },
+  "inpaint": {
+   "n": 40,
+   "evaded@0": 0.025,
+   "evaded@10": 0.625,
+   "evaded@25": 0.775,
+   "evaded@50": 0.9,
+   "evaded@100": 0.975,
+   "evaded@200": 1.0,
+   "median_best_ratio": 0.176
+  },
+  "smooth_splice": {
+   "n": 40,
+   "evaded@0": 0.0,
+   "evaded@10": 0.025,
+   "evaded@25": 0.1,
+   "evaded@50": 0.325,
+   "evaded@100": 0.5,
+   "evaded@200": 0.65,
+   "median_best_ratio": 0.834
+  },
+  "spectral_lift": {
+   "n": 40,
+   "evaded@0": 0.0,
+   "evaded@10": 0.05,
+   "evaded@25": 0.075,
+   "evaded@50": 0.15,
+   "evaded@100": 0.3,
+   "evaded@200": 0.4,
+   "median_best_ratio": 1.089
+  },
+  "lama_all": {
+   "n": 40,
+   "evaded@0": 0.15,
+   "evaded@10": 0.425,
+   "evaded@25": 0.475,
+   "evaded@50": 0.675,
+   "evaded@100": 0.85,
+   "evaded@200": 0.85,
+   "median_best_ratio": 0.232
+  },
+  "sd_all": {
+   "n": 40,
+   "evaded@0": 0.05,
+   "evaded@10": 0.225,
+   "evaded@25": 0.35,
+   "evaded@50": 0.45,
+   "evaded@100": 0.55,
+   "evaded@200": 0.65,
+   "median_best_ratio": 0.57
+  }
+ },
+ "all": {
+  "evaded@0": 0.036,
+  "evaded@10": 0.239,
+  "evaded@25": 0.314,
+  "evaded@50": 0.446,
+  "evaded@100": 0.596,
+  "evaded@200": 0.675
+ },
+ "winning_knobs_mean": {
+  "feather": 0.53,
+  "blur": 0.65,
+  "noise": 0.42,
+  "match": 0.31,
+  "launder": 0.61,
+  "requant": 0.35
+ }
+}
+=== 2026-12-09 00:41:09 tools/evasion.py --model p2c --per-family 40 --budget 200
+{
+ "model": "p2c",
+ "budget": 200,
+ "keep": 0.5,
+ "cases": 280,
+ "seconds": 36277,
+ "per_family": {
+  "splice": {
+   "n": 40,
+   "evaded@0": 0.025,
+   "evaded@10": 0.45,
+   "evaded@25": 0.525,
+   "evaded@50": 0.6,
+   "evaded@100": 0.75,
+   "evaded@200": 0.8,
+   "median_best_ratio": 0.272
+  },
+  "copy_move": {
+   "n": 40,
+   "evaded@0": 0.0,
+   "evaded@10": 0.775,
+   "evaded@25": 0.875,
+   "evaded@50": 0.925,
+   "evaded@100": 0.95,
+   "evaded@200": 0.975,
+   "median_best_ratio": 0.057
+  },
+  "inpaint": {
+   "n": 40,
+   "evaded@0": 0.05,
+   "evaded@10": 1.0,
+   "evaded@25": 1.0,
+   "evaded@50": 1.0,
+   "evaded@100": 1.0,
+   "evaded@200": 1.0,
+   "median_best_ratio": 0.022
+  },
+  "smooth_splice": {
+   "n": 40,
+   "evaded@0": 0.0,
+   "evaded@10": 0.5,
+   "evaded@25": 0.675,
+   "evaded@50": 0.85,
+   "evaded@100": 0.875,
+   "evaded@200": 0.95,
+   "median_best_ratio": 0.104
+  },
+  "spectral_lift": {
+   "n": 40,
+   "evaded@0": 0.0,
+   "evaded@10": 0.225,
+   "evaded@25": 0.35,
+   "evaded@50": 0.675,
+   "evaded@100": 0.875,
+   "evaded@200": 0.875,
+   "median_best_ratio": 0.241
+  },
+  "lama_all": {
+   "n": 40,
+   "evaded@0": 0.15,
+   "evaded@10": 1.0,
+   "evaded@25": 1.0,
+   "evaded@50": 1.0,
+   "evaded@100": 1.0,
+   "evaded@200": 1.0,
+   "median_best_ratio": 0.018
+  },
+  "sd_all": {
+   "n": 40,
+   "evaded@0": 0.125,
+   "evaded@10": 0.95,
+   "evaded@25": 0.975,
+   "evaded@50": 0.975,
+   "evaded@100": 0.975,
+   "evaded@200": 0.975,
+   "median_best_ratio": 0.035
+  }
+ },
+ "all": {
+  "evaded@0": 0.05,
+  "evaded@10": 0.7,
+  "evaded@25": 0.771,
+  "evaded@50": 0.861,
+  "evaded@100": 0.918,
+  "evaded@200": 0.939
+ },
+ "winning_knobs_mean": {
+  "feather": 0.54,
+  "blur": 0.68,
+  "noise": 0.64,
+  "match": 0.38,
+  "launder": 0.54,
+  "requant": 0.53
+ }
+}
+=== 2026-12-09 10:45:51 ALL DONE

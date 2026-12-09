@@ -1,0 +1,18 @@
+﻿[     0s] pixel sources 1500 tile sources 4000 families ['splice', 'copy_move', 'inpaint', 'rgb_only', 'resample_splice', 'generate', 'spectral_lift', 'smooth_splice']
+[     9s] pre-generated genfill_lama_all 2000 cases
+[   695s] pixel rows (1356000, 33) positive share 0.46
+[   747s] pixel model fitted
+[  3516s] tile model fitted on 45000 rows; negatives 12000
+[  3586s] land-cover accuracy on calib 0.911
+[  3780s] global thresholds {'fpr1': 0.9476066466599105, 'fpr5': 0.37687432106031593}
+[  3780s]   AnnualCrop             n= 202  fpr5 thr 0.60903  fpr1 thr 0.82883
+[  3780s]   Forest                 n= 201  fpr5 thr 0.04310  fpr1 thr 0.61892
+[  3780s]   HerbaceousVegetation   n= 210  fpr5 thr 0.26776  fpr1 thr 0.83996
+[  3780s]   Highway                n= 174  fpr5 thr 0.34429  fpr1 thr 0.99367
+[  3780s]   Industrial             n= 208  fpr5 thr 0.86221  fpr1 thr 0.99310
+[  3780s]   Pasture                n= 198  fpr5 thr 0.74539  fpr1 thr 0.98944
+[  3780s]   PermanentCrop          n= 194  fpr5 thr 0.19999  fpr1 thr 0.94956
+[  3780s]   Residential            n= 209  fpr5 thr 0.41167  fpr1 thr 0.98066
+[  3780s]   River                  n= 203  fpr5 thr 0.41571  fpr1 thr 0.94356
+[  3780s]   SeaLake                n= 201  fpr5 thr 0.47768  fpr1 thr 0.96222
+[  3780s] saved outputs_p2c\detector.pkl 5723 KB

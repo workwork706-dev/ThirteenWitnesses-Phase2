@@ -1,0 +1,20 @@
+﻿{
+ "overall_auc": 0.96398375,
+ "standard_auc": 0.9703687500000001,
+ "fpr": {
+  "fpr1": 0.005,
+  "fpr5": 0.0275
+ },
+ "per_attack_auc": {
+  "copy_move": 0.9919,
+  "generate": 0.8714,
+  "inpaint": 0.9945,
+  "lama_all": 0.8307,
+  "lama_rgb": 0.9966,
+  "resample_splice": 0.9971,
+  "rgb_only": 0.9687,
+  "smooth_splice": 0.9949,
+  "spectral_lift": 0.9972,
+  "splice": 0.997
+ }
+}
