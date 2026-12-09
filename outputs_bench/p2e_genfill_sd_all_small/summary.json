@@ -1,0 +1,10 @@
+{
+ "model": "p2e",
+ "extra": "genfill_sd_all_small",
+ "cases": 400,
+ "seconds": 94,
+ "auc_vs_clean": 0.9129125,
+ "caught_fpr5": 0.5825,
+ "caught_fpr1": 0.2525,
+ "clean_reference": "outputs_bench/p2e_full/scores.npz (400 clean main tiles)"
+}

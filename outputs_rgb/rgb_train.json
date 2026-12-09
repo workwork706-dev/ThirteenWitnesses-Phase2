@@ -1,0 +1,173 @@
+{
+ "threshold": {
+  "fpr1": 0.8982495665550232,
+  "fpr5": 0.6776522994041443
+ },
+ "train_rows": 26590,
+ "positives": 15544,
+ "epochs": 25,
+ "log": [
+  {
+   "epoch": 1,
+   "val_auc": 0.605,
+   "loss": 1.2613,
+   "s": 132
+  },
+  {
+   "epoch": 2,
+   "val_auc": 0.6706,
+   "loss": 1.0814,
+   "s": 241
+  },
+  {
+   "epoch": 3,
+   "val_auc": 0.7203,
+   "loss": 0.9349,
+   "s": 351
+  },
+  {
+   "epoch": 4,
+   "val_auc": 0.7753,
+   "loss": 0.7656,
+   "s": 465
+  },
+  {
+   "epoch": 5,
+   "val_auc": 0.7814,
+   "loss": 0.6748,
+   "s": 579
+  },
+  {
+   "epoch": 6,
+   "val_auc": 0.8263,
+   "loss": 0.6104,
+   "s": 694
+  },
+  {
+   "epoch": 7,
+   "val_auc": 0.8487,
+   "loss": 0.6483,
+   "s": 805
+  },
+  {
+   "epoch": 8,
+   "val_auc": 0.8555,
+   "loss": 0.5955,
+   "s": 925
+  },
+  {
+   "epoch": 9,
+   "val_auc": 0.8611,
+   "loss": 0.6082,
+   "s": 1041
+  },
+  {
+   "epoch": 10,
+   "val_auc": 0.8654,
+   "loss": 0.5853,
+   "s": 1156
+  },
+  {
+   "epoch": 11,
+   "val_auc": 0.8686,
+   "loss": 0.6198,
+   "s": 1269
+  },
+  {
+   "epoch": 12,
+   "val_auc": 0.8868,
+   "loss": 0.5245,
+   "s": 1380
+  },
+  {
+   "epoch": 13,
+   "val_auc": 0.8779,
+   "loss": 0.5477,
+   "s": 1490
+  },
+  {
+   "epoch": 14,
+   "val_auc": 0.8808,
+   "loss": 0.527,
+   "s": 1603
+  },
+  {
+   "epoch": 15,
+   "val_auc": 0.8928,
+   "loss": 0.4724,
+   "s": 1714
+  },
+  {
+   "epoch": 16,
+   "val_auc": 0.8973,
+   "loss": 0.3926,
+   "s": 1827
+  },
+  {
+   "epoch": 17,
+   "val_auc": 0.9035,
+   "loss": 0.4492,
+   "s": 1946
+  },
+  {
+   "epoch": 18,
+   "val_auc": 0.906,
+   "loss": 0.4675,
+   "s": 2054
+  },
+  {
+   "epoch": 19,
+   "val_auc": 0.9084,
+   "loss": 0.4424,
+   "s": 2161
+  },
+  {
+   "epoch": 20,
+   "val_auc": 0.9067,
+   "loss": 0.4099,
+   "s": 2268
+  },
+  {
+   "epoch": 21,
+   "val_auc": 0.9093,
+   "loss": 0.3832,
+   "s": 2375
+  },
+  {
+   "epoch": 22,
+   "val_auc": 0.9157,
+   "loss": 0.4114,
+   "s": 2482
+  },
+  {
+   "epoch": 23,
+   "val_auc": 0.9134,
+   "loss": 0.3737,
+   "s": 2588
+  },
+  {
+   "epoch": 24,
+   "val_auc": 0.9144,
+   "loss": 0.3934,
+   "s": 2695
+  },
+  {
+   "epoch": 25,
+   "val_auc": 0.9158,
+   "loss": 0.3505,
+   "s": 2801
+  }
+ ],
+ "families": [
+  "splice",
+  "copy_move",
+  "inpaint",
+  "generate",
+  "resample_splice",
+  "smooth_splice",
+  "rgb_only",
+  "rgb_space_edit",
+  "lama fills"
+ ],
+ "train_seconds": 2813
+}

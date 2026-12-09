@@ -1,0 +1,10 @@
+{
+ "model": "p2c",
+ "extra": "genfill_sd_all_small",
+ "cases": 400,
+ "seconds": 137,
+ "auc_vs_clean": 0.85525625,
+ "caught_fpr5": 0.3375,
+ "caught_fpr1": 0.08,
+ "clean_reference": "outputs_bench/p2c_full/scores.npz (400 clean main tiles)"
+}

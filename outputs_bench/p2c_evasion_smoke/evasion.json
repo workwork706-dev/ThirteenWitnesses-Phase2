@@ -1,0 +1,55 @@
+{
+ "model": "p2c",
+ "budget": 10,
+ "keep": 0.5,
+ "cases": 7,
+ "seconds": 1206,
+ "per_family": {
+  "splice": {
+   "n": 1,
+   "evaded@10": 1.0,
+   "median_best_ratio": 0.335
+  },
+  "copy_move": {
+   "n": 1,
+   "evaded@10": 1.0,
+   "median_best_ratio": 0.124
+  },
+  "inpaint": {
+   "n": 1,
+   "evaded@10": 1.0,
+   "median_best_ratio": 0.016
+  },
+  "smooth_splice": {
+   "n": 1,
+   "evaded@10": 1.0,
+   "median_best_ratio": 0.398
+  },
+  "spectral_lift": {
+   "n": 1,
+   "evaded@10": 0.0,
+   "median_best_ratio": 2.644
+  },
+  "lama_all": {
+   "n": 1,
+   "evaded@10": 1.0,
+   "median_best_ratio": 0.006
+  },
+  "sd_all": {
+   "n": 1,
+   "evaded@10": 1.0,
+   "median_best_ratio": 0.16
+  }
+ },
+ "all": {
+  "evaded@10": 0.857
+ },
+ "winning_knobs_mean": {
+  "feather": 0.31,
+  "blur": 0.39,
+  "noise": 0.54,
+  "match": 0.43,
+  "launder": 0.59,
+  "requant": 0.29
+ }
+}

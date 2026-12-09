@@ -1,0 +1,134 @@
+{
+ "copy_move": {
+  "n": 400,
+  "median_px": 255,
+  "p10": 154,
+  "p90": 437
+ },
+ "generate": {
+  "n": 400,
+  "median_px": 372,
+  "p10": 213,
+  "p90": 658
+ },
+ "inpaint": {
+  "n": 400,
+  "median_px": 379,
+  "p10": 215,
+  "p90": 648
+ },
+ "resample_splice": {
+  "n": 400,
+  "median_px": 444,
+  "p10": 240,
+  "p90": 720
+ },
+ "rgb_only": {
+  "n": 400,
+  "median_px": 450,
+  "p10": 270,
+  "p90": 780
+ },
+ "smooth_splice": {
+  "n": 400,
+  "median_px": 282,
+  "p10": 204,
+  "p90": 564
+ },
+ "spectral_lift": {
+  "n": 400,
+  "median_px": 445,
+  "p10": 264,
+  "p90": 744
+ },
+ "splice": {
+  "n": 400,
+  "median_px": 444,
+  "p10": 239,
+  "p90": 750
+ },
+ "genfill_lama_rgb:lama_rgb": {
+  "n": 400,
+  "median_px": 364,
+  "p10": 210,
+  "p90": 603
+ },
+ "genfill_lama_all:lama_all": {
+  "n": 400,
+  "median_px": 364,
+  "p10": 210,
+  "p90": 603
+ },
+ "genfill_sd_rgb:sd_rgb": {
+  "n": 400,
+  "median_px": 364,
+  "p10": 210,
+  "p90": 603
+ },
+ "genfill_sd_all:sd_all": {
+  "n": 400,
+  "median_px": 375,
+  "p10": 216,
+  "p90": 646
+ },
+ "small_classical:copy_move_small": {
+  "n": 400,
+  "median_px": 48,
+  "p10": 19,
+  "p90": 96
+ },
+ "small_classical:generate_small": {
+  "n": 400,
+  "median_px": 66,
+  "p10": 20,
+  "p90": 151
+ },
+ "small_classical:inpaint_small": {
+  "n": 400,
+  "median_px": 67,
+  "p10": 27,
+  "p90": 146
+ },
+ "small_classical:resample_splice_small": {
+  "n": 400,
+  "median_px": 78,
+  "p10": 30,
+  "p90": 182
+ },
+ "small_classical:rgb_only_small": {
+  "n": 400,
+  "median_px": 84,
+  "p10": 32,
+  "p90": 182
+ },
+ "small_classical:smooth_splice_small": {
+  "n": 400,
+  "median_px": 24,
+  "p10": 24,
+  "p90": 66
+ },
+ "small_classical:spectral_lift_small": {
+  "n": 400,
+  "median_px": 77,
+  "p10": 30,
+  "p90": 168
+ },
+ "small_classical:splice_small": {
+  "n": 400,
+  "median_px": 72,
+  "p10": 29,
+  "p90": 168
+ },
+ "genfill_lama_all_small:lama_all_small": {
+  "n": 400,
+  "median_px": 73,
+  "p10": 35,
+  "p90": 137
+ },
+ "genfill_sd_all_small:sd_all_small": {
+  "n": 400,
+  "median_px": 69,
+  "p10": 35,
+  "p90": 135
+ }
+}

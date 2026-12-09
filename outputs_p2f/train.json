@@ -1,0 +1,71 @@
+{
+ "families": [
+  "splice",
+  "copy_move",
+  "inpaint",
+  "rgb_only",
+  "resample_splice",
+  "generate",
+  "spectral_lift",
+  "smooth_splice",
+  "pre:genfill_lama_all",
+  "pre:genfill_lama_all_varied"
+ ],
+ "n_pix_sources": 3000,
+ "n_tile_sources": 8000,
+ "tile_rows": 98500,
+ "launder_neg_per_source": 2,
+ "small_share": 0.3,
+ "evade_share": 0.3,
+ "clean_post": 1,
+ "gen_weight": 2.0,
+ "threshold": {
+  "fpr1": 0.8900515640567166,
+  "fpr5": 0.5298723625250013
+ },
+ "threshold_by_class": {
+  "AnnualCrop": {
+   "fpr1": 0.9222081631431608,
+   "fpr5": 0.570639160131505
+  },
+  "Forest": {
+   "fpr1": 0.6871203917825331,
+   "fpr5": 0.3445866359064718
+  },
+  "HerbaceousVegetation": {
+   "fpr1": 0.80224768483413,
+   "fpr5": 0.5290236972164378
+  },
+  "Highway": {
+   "fpr1": 0.9224819599268497,
+   "fpr5": 0.536075402696052
+  },
+  "Industrial": {
+   "fpr1": 0.9791464066039195,
+   "fpr5": 0.8469954182153884
+  },
+  "Pasture": {
+   "fpr1": 0.8577170363810726,
+   "fpr5": 0.5522453636173608
+  },
+  "PermanentCrop": {
+   "fpr1": 0.9534407942349259,
+   "fpr5": 0.566684454744261
+  },
+  "Residential": {
+   "fpr1": 0.9856133816788591,
+   "fpr5": 0.667480491152211
+  },
+  "River": {
+   "fpr1": 0.9022839386964883,
+   "fpr5": 0.5725523698293206
+  },
+  "SeaLake": {
+   "fpr1": 0.892070871550563,
+   "fpr5": 0.36948874260198483
+  }
+ },
+ "cover_accuracy_calib": 0.906,
+ "train_seconds": 7560,
+ "model_kb": 5907
+}

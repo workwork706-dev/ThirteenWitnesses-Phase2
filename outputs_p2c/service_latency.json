@@ -1,0 +1,10 @@
+{
+ "model": "outputs_p2c/detector.pkl",
+ "n": 30,
+ "model_load_s": 2.67,
+ "verify_ms_median": 164.42789995926432,
+ "verify_ms_p95": 195.65342998539563,
+ "verify_ms_max": 218.30489998683333,
+ "cpu": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+ "threads": 8
+}

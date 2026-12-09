@@ -1,0 +1,317 @@
+{
+ "thresholds": {
+  "fpr1": 0.999558775552113,
+  "fpr5": 0.9836212435279799
+ },
+ "n_test_sources": 400,
+ "classes": [
+  "AnnualCrop",
+  "Forest",
+  "HerbaceousVegetation",
+  "Highway",
+  "Industrial",
+  "Pasture",
+  "PermanentCrop",
+  "Residential",
+  "River",
+  "SeaLake"
+ ],
+ "per_attack": {
+  "splice": {
+   "split": "train-type",
+   "auc": 0.99703125,
+   "tpr_at_fpr1": 0.83,
+   "tpr_at_fpr5": 0.9975,
+   "pixel_iou": 0.4761707269343012,
+   "pixel_f1": 0.6322049984698487,
+   "ela_auc": 0.62554375
+  },
+  "copy_move": {
+   "split": "train-type",
+   "auc": 0.992709375,
+   "tpr_at_fpr1": 0.6625,
+   "tpr_at_fpr5": 0.945,
+   "pixel_iou": 0.35208095703045905,
+   "pixel_f1": 0.5142795946867451,
+   "ela_auc": 0.5599624999999999
+  },
+  "inpaint": {
+   "split": "train-type",
+   "auc": 0.99094375,
+   "tpr_at_fpr1": 0.69,
+   "tpr_at_fpr5": 0.96,
+   "pixel_iou": 0.7077410228177985,
+   "pixel_f1": 0.8146864141383934,
+   "ela_auc": 0.49970312499999997
+  },
+  "rgb_only": {
+   "split": "train-type",
+   "auc": 0.96398125,
+   "tpr_at_fpr1": 0.3775,
+   "tpr_at_fpr5": 0.8475,
+   "pixel_iou": 0.6473961324826262,
+   "pixel_f1": 0.7554669310038037,
+   "ela_auc": 0.6490187500000001
+  },
+  "resample_splice": {
+   "split": "HELD-OUT",
+   "auc": 0.9968687500000001,
+   "tpr_at_fpr1": 0.8275,
+   "tpr_at_fpr5": 0.995,
+   "pixel_iou": 0.47901952090248956,
+   "pixel_f1": 0.6346849778815649,
+   "ela_auc": 0.6479874999999999
+  },
+  "generate": {
+   "split": "HELD-OUT",
+   "auc": 0.8683250000000001,
+   "tpr_at_fpr1": 0.0675,
+   "tpr_at_fpr5": 0.325,
+   "pixel_iou": 0.401885209430546,
+   "pixel_f1": 0.5449707221913624,
+   "ela_auc": 0.494503125
+  },
+  "spectral_lift": {
+   "split": "HELD-OUT",
+   "auc": 0.997,
+   "tpr_at_fpr1": 0.8425,
+   "tpr_at_fpr5": 1.0,
+   "pixel_iou": 0.5157347494488554,
+   "pixel_f1": 0.6661009696854618,
+   "ela_auc": 0.645875
+  },
+  "smooth_splice": {
+   "split": "HELD-OUT",
+   "auc": 0.9939187500000001,
+   "tpr_at_fpr1": 0.585,
+   "tpr_at_fpr5": 0.985,
+   "pixel_iou": 0.418592055395124,
+   "pixel_f1": 0.5772589832491316,
+   "ela_auc": 0.487846875
+  }
+ },
+ "fpr_clean": {
+  "fpr1": 0.005,
+  "fpr5": 0.0275
+ },
+ "overall_auc": 0.975097265625,
+ "standard_scenario_auc": 0.9691756250000001,
+ "heldout_auc": 0.9640281249999999,
+ "fpr5_per_class": {
+  "AnnualCrop": 0.10638297872340426,
+  "Forest": 0.0,
+  "HerbaceousVegetation": 0.0,
+  "Highway": 0.02702702702702703,
+  "Industrial": 0.027777777777777776,
+  "Pasture": 0.0,
+  "PermanentCrop": 0.027777777777777776,
+  "Residential": 0.019230769230769232,
+  "River": 0.058823529411764705,
+  "SeaLake": 0.0
+ },
+ "laundering": {
+  "blur@0.5": {
+   "auc": 0.91171875,
+   "fpr_at_fpr5_thr": 0.05,
+   "tpr_at_fpr5_thr": 0.7625
+  },
+  "blur@0.8": {
+   "auc": 0.838671875,
+   "fpr_at_fpr5_thr": 0.0625,
+   "tpr_at_fpr5_thr": 0.725
+  },
+  "blur@1.2": {
+   "auc": 0.8012499999999999,
+   "fpr_at_fpr5_thr": 0.15,
+   "tpr_at_fpr5_thr": 0.675
+  },
+  "noise@0.02": {
+   "auc": 0.9328125,
+   "fpr_at_fpr5_thr": 0.0,
+   "tpr_at_fpr5_thr": 0.7125
+  },
+  "noise@0.05": {
+   "auc": 0.8479687499999999,
+   "fpr_at_fpr5_thr": 0.0375,
+   "tpr_at_fpr5_thr": 0.6
+  },
+  "noise@0.1": {
+   "auc": 0.7274999999999998,
+   "fpr_at_fpr5_thr": 0.1375,
+   "tpr_at_fpr5_thr": 0.3625
+  },
+  "requant@16": {
+   "auc": 0.867734375,
+   "fpr_at_fpr5_thr": 0.075,
+   "tpr_at_fpr5_thr": 0.65
+  },
+  "requant@64": {
+   "auc": 0.701953125,
+   "fpr_at_fpr5_thr": 0.5,
+   "tpr_at_fpr5_thr": 0.7875
+  },
+  "requant@128": {
+   "auc": 0.643828125,
+   "fpr_at_fpr5_thr": 0.7625,
+   "tpr_at_fpr5_thr": 0.9125
+  },
+  "resample@0.9": {
+   "auc": 0.8617187500000001,
+   "fpr_at_fpr5_thr": 0.0625,
+   "tpr_at_fpr5_thr": 0.7375
+  },
+  "resample@0.75": {
+   "auc": 0.8478125,
+   "fpr_at_fpr5_thr": 0.0625,
+   "tpr_at_fpr5_thr": 0.7125
+  },
+  "resample@0.5": {
+   "auc": 0.803984375,
+   "fpr_at_fpr5_thr": 0.1,
+   "tpr_at_fpr5_thr": 0.6875
+  }
+ },
+ "ablation": {
+  "all witnesses (no heatmap feats)": {
+   "auc_all": 0.9398722656249999,
+   "auc_heldout": 0.912590625
+  },
+  "without physics": {
+   "auc_all": 0.9320804687500001,
+   "auc_heldout": 0.9288125
+  },
+  "only physics": {
+   "auc_all": 0.5910566406250001,
+   "auc_heldout": 0.56573828125
+  },
+  "without resolution": {
+   "auc_all": 0.90788828125,
+   "auc_heldout": 0.8968250000000001
+  },
+  "only resolution": {
+   "auc_all": 0.9218824218749999,
+   "auc_heldout": 0.9194218749999999
+  },
+  "without atmosphere": {
+   "auc_all": 0.93811875,
+   "auc_heldout": 0.9098343750000002
+  },
+  "only atmosphere": {
+   "auc_all": 0.8038746093749999,
+   "auc_heldout": 0.88206953125
+  },
+  "without noise": {
+   "auc_all": 0.9394296874999999,
+   "auc_heldout": 0.91326875
+  },
+  "only noise": {
+   "auc_all": 0.654564453125,
+   "auc_heldout": 0.64326015625
+  },
+  "without clone": {
+   "auc_all": 0.9401972656250001,
+   "auc_heldout": 0.9147859375
+  },
+  "only clone": {
+   "auc_all": 0.635472265625,
+   "auc_heldout": 0.6210093749999999
+  },
+  "without spectral": {
+   "auc_all": 0.937808203125,
+   "auc_heldout": 0.9108734374999999
+  },
+  "only spectral": {
+   "auc_all": 0.5793277343750001,
+   "auc_heldout": 0.6005773437499999
+  },
+  "full (with heatmap feats)": {
+   "auc_all": 0.975097265625,
+   "auc_heldout": 0.9640281249999999
+  }
+ },
+ "baselines": {
+  "ELA on RGB (Forensically-style)": {
+   "auc_all": 0.576305078125,
+   "auc_heldout": 0.5690531249999999,
+   "per_attack": {
+    "splice": 0.62554375,
+    "copy_move": 0.5599624999999999,
+    "inpaint": 0.49970312499999997,
+    "rgb_only": 0.6490187500000001,
+    "resample_splice": 0.6479874999999999,
+    "generate": 0.494503125,
+    "spectral_lift": 0.645875,
+    "smooth_splice": 0.487846875
+   }
+  },
+  "IsolationForest on band stats (PyOD-style)": {
+   "auc_all": 0.53376171875,
+   "auc_heldout": 0.54390390625,
+   "per_attack": {
+    "splice": 0.5827187500000001,
+    "copy_move": 0.49899375,
+    "inpaint": 0.49572187500000003,
+    "rgb_only": 0.51704375,
+    "resample_splice": 0.58283125,
+    "generate": 0.49744062499999997,
+    "spectral_lift": 0.5567375,
+    "smooth_splice": 0.53860625
+   }
+  },
+  "RGB-only forensic learner (same booster)": {
+   "auc_all": 0.71019140625,
+   "auc_heldout": 0.68981328125,
+   "per_attack": {
+    "splice": 0.77921875,
+    "copy_move": 0.5539218749999999,
+    "inpaint": 0.8207312499999999,
+    "rgb_only": 0.7684062500000001,
+    "resample_splice": 0.7842624999999999,
+    "generate": 0.496265625,
+    "spectral_lift": 0.7960062499999998,
+    "smooth_splice": 0.6827187499999999
+   }
+  },
+  "Thirteen Witnesses (ours)": {
+   "auc_all": 0.975097265625,
+   "auc_heldout": 0.9640281249999999,
+   "per_attack": {
+    "splice": 0.99703125,
+    "copy_move": 0.992709375,
+    "inpaint": 0.99094375,
+    "rgb_only": 0.96398125,
+    "resample_splice": 0.9968687500000001,
+    "generate": 0.8683250000000001,
+    "spectral_lift": 0.997,
+    "smooth_splice": 0.9939187500000001
+   }
+  }
+ },
+ "cost": {
+  "latency_ms_mean": 108.34409799979767,
+  "latency_ms_p95": 136.16980999613585,
+  "rss_mb": 340.77734375,
+  "model_kb": 1384.9990234375,
+  "cpu": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+  "threads": 8
+ },
+ "ci95": {
+  "overall_auc": [
+   0.969897666015625,
+   0.980006689453125
+  ],
+  "heldout_auc": [
+   0.9575192187499999,
+   0.9701504296875
+  ],
+  "fpr5": [
+   0.015,
+   0.04
+  ],
+  "fpr1": [
+   0.0,
+   0.0125
+  ]
+ },
+ "runtime_s": 1071.1509318351746
+}

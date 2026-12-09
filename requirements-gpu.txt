@@ -1,0 +1,9 @@
+# Only for generating the AI forgeries (tw.genfill) and the live LaMa attack. The detector itself is CPU-only.
+# Install torch from the CUDA index first:
+#   pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu126
+# onnxruntime-gpu 1.23.2 is the CUDA 12 build (1.24+ needs CUDA 13); it uses the CUDA 12 libraries shipped with torch.
+onnxruntime-gpu==1.23.2
+diffusers==0.43.0
+transformers==5.23.0
+accelerate==1.16.0
+safetensors==0.8.0

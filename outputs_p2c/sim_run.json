@@ -1,0 +1,184 @@
+{
+ "events": [
+  {
+   "t": 0.26,
+   "stage": 0,
+   "actor": "Salma",
+   "action": "claims flood payout for her flooded field; insurer fetches the signed tile from the hub",
+   "techniques": [],
+   "note": "",
+   "paid": 25000,
+   "verdict": "VERIFIED",
+   "reasons": "",
+   "stopped_at": 0,
+   "score": "0.08679"
+  },
+  {
+   "t": 0.26,
+   "stage": 1,
+   "actor": "Attacker",
+   "action": "reads the insurer's public policy page: payout fires when the evidence tile shows water on the field",
+   "techniques": [
+    "T1594 Search Victim-Owned Websites"
+   ],
+   "note": "not observable by the defender",
+   "paid": 0
+  },
+  {
+   "t": 0.27,
+   "stage": 2,
+   "actor": "Attacker",
+   "action": "builds the forgery offline: lake water spliced onto 40 % of Ali's dry field, seams blurred",
+   "techniques": [
+    "T1587 Develop Capabilities",
+    "AML.T0043 Craft Adversarial Data"
+   ],
+   "note": "offline; covered by our red-team benchmark",
+   "paid": 0
+  },
+  {
+   "t": 0.53,
+   "stage": 3,
+   "actor": "Attacker",
+   "action": "sits in the network and swaps the tile in transit; the genuine signed manifest still travels with it",
+   "techniques": [
+    "T1557 Adversary-in-the-Middle",
+    "T1565.002 Transmitted Data Manipulation"
+   ],
+   "note": "",
+   "paid": 0,
+   "verdict": "TAMPERED",
+   "reasons": "CONTENT_EDITED",
+   "stopped_at": 4,
+   "score": "0.99990"
+  },
+  {
+   "t": 0.7,
+   "stage": 3,
+   "actor": "Attacker",
+   "action": "uploads the forged tile directly, without any manifest",
+   "techniques": [
+    "T1565.001 Stored Data Manipulation"
+   ],
+   "note": "",
+   "paid": 0,
+   "verdict": "TAMPERED",
+   "reasons": "MANIFEST_MISSING",
+   "stopped_at": 4,
+   "score": "0.99990"
+  },
+  {
+   "t": 0.92,
+   "stage": 3,
+   "actor": "Attacker",
+   "action": "signs the forgery with a home-made key that claims the hub's key id",
+   "techniques": [
+    "T1553 Subvert Trust Controls"
+   ],
+   "note": "",
+   "paid": 0,
+   "verdict": "REJECTED",
+   "reasons": "BAD_SIGNATURE",
+   "stopped_at": 3,
+   "score": "0.99990"
+  },
+  {
+   "t": 1.21,
+   "stage": 4,
+   "actor": "Attacker",
+   "action": "adds sensor-like noise to the forgery to evade the forensic model, submits unsigned",
+   "techniques": [
+    "AML.T0015 Evade ML Model"
+   ],
+   "note": "",
+   "paid": 0,
+   "verdict": "TAMPERED",
+   "reasons": "MANIFEST_MISSING",
+   "stopped_at": 4,
+   "score": "0.99989"
+  },
+  {
+   "t": 1.43,
+   "stage": 5,
+   "actor": "Insider",
+   "action": "an insider at the hub signs the forgery with the real hub key: the seal is valid",
+   "techniques": [
+    "T1552.004 Unsecured Credentials: Private Keys",
+    "T1078 Valid Accounts"
+   ],
+   "note": "",
+   "paid": 0,
+   "verdict": "SUSPECT",
+   "reasons": "",
+   "stopped_at": 5,
+   "score": "0.99990"
+  },
+  {
+   "t": 1.51,
+   "stage": 6,
+   "actor": "Defender",
+   "action": "analyst confirms the SUSPECT alert: revokes key esa-hub-01; the hub re-keys as esa-hub-02 and re-signs its archive",
+   "techniques": [],
+   "note": "manual response",
+   "paid": 0
+  },
+  {
+   "t": 1.75,
+   "stage": 6,
+   "actor": "Attacker",
+   "action": "keeps using the stolen key for a second claim on 1 August",
+   "techniques": [
+    "T1078 Valid Accounts"
+   ],
+   "note": "",
+   "paid": 0,
+   "verdict": "REJECTED",
+   "reasons": "SIGNER_REVOKED",
+   "stopped_at": 6,
+   "score": "0.99994"
+  },
+  {
+   "t": 2.05,
+   "stage": 7,
+   "actor": "Attacker",
+   "action": "downloads Salma's genuine, already-paid flood tile and its valid manifest and claims it as his own",
+   "techniques": [
+    "T1565.001 Stored Data Manipulation",
+    "T1657 Financial Theft"
+   ],
+   "note": "",
+   "paid": 0,
+   "verdict": "REJECTED",
+   "reasons": "REPLAY_CONTENT",
+   "stopped_at": 7,
+   "score": "0.08679"
+  },
+  {
+   "t": 2.21,
+   "stage": 7,
+   "actor": "Attacker",
+   "action": "changes every pixel by \u00b11 DN so the exact hash differs, and gets it re-signed under a new date (social engineering at the hub)",
+   "techniques": [
+    "T1565.001 Stored Data Manipulation",
+    "T1657 Financial Theft"
+   ],
+   "note": "",
+   "paid": 0,
+   "verdict": "REJECTED",
+   "reasons": "REPLAY_NEAR",
+   "stopped_at": 7,
+   "score": "0.02250"
+  }
+ ],
+ "attacker_paid": 0,
+ "honest_paid": 25000,
+ "attempts": 7,
+ "stopped_at_stages": [
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "detector": "outputs_p2c/detector.pkl"
+}

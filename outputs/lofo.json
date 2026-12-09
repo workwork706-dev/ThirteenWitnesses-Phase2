@@ -1,0 +1,44 @@
+{
+ "n_train_sources": 200,
+ "n_test_sources": 200,
+ "families": {
+  "splice family (splice, resample, smooth, spectral-lift, RGB-only)": {
+   "splice": {
+    "auc": 0.990525,
+    "tpr_at_5pct_fpr": 0.96
+   },
+   "resample_splice": {
+    "auc": 0.9881,
+    "tpr_at_5pct_fpr": 0.945
+   },
+   "smooth_splice": {
+    "auc": 0.95775,
+    "tpr_at_5pct_fpr": 0.84
+   },
+   "spectral_lift": {
+    "auc": 0.996825,
+    "tpr_at_5pct_fpr": 0.985
+   },
+   "rgb_only": {
+    "auc": 0.6537,
+    "tpr_at_5pct_fpr": 0.14
+   }
+  },
+  "copy-move": {
+   "copy_move": {
+    "auc": 0.895525,
+    "tpr_at_5pct_fpr": 0.595
+   }
+  },
+  "inpaint / generate": {
+   "inpaint": {
+    "auc": 0.852875,
+    "tpr_at_5pct_fpr": 0.26
+   },
+   "generate": {
+    "auc": 0.7240249999999999,
+    "tpr_at_5pct_fpr": 0.215
+   }
+  }
+ }
+}

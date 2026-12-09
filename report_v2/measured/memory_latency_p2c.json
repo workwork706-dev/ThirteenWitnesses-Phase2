@@ -1,0 +1,16 @@
+{
+ "what": "in-process forensic path, outputs_p2c/detector.pkl, 40 benchmark tiles, single process (not the service)",
+ "python_baseline_rss_mb": 28.2,
+ "rss_after_model_load_mb": 188.6,
+ "peak_rss_mb": 200.6,
+ "model_load_s": 4.1,
+ "analyse_ms_median": 166.8,
+ "analyse_ms_p95": 248.4,
+ "model_file_kb": 5723,
+ "cpu": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+ "logical_cpus": 8,
+ "rgb_model_load_s": 8.45,
+ "rgb_analyse_ms_median": 8.8,
+ "rss_with_rgb_model_mb": 669.8,
+ "rgb_model_file_kb": 1858
+}

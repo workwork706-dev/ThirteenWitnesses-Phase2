@@ -1,0 +1,35 @@
+{
+ "global": {
+  "fpr5_clean": 0.045,
+  "tpr5_forged": 0.9846875,
+  "fpr5_laundered_clean": 0.05,
+  "tpr5_laundered_forged": 0.7614583333333333,
+  "fpr5_clean_max_class": 0.11764705882352941,
+  "worst_laundering_fpr": [
+   0.125,
+   "requant@64"
+  ]
+ },
+ "class": {
+  "fpr5_clean": 0.0325,
+  "tpr5_forged": 0.9815625,
+  "fpr5_laundered_clean": 0.09166666666666666,
+  "tpr5_laundered_forged": 0.7395833333333334,
+  "fpr5_clean_max_class": 0.08823529411764706,
+  "worst_laundering_fpr": [
+   0.3125,
+   "requant@64"
+  ]
+ },
+ "max": {
+  "fpr5_clean": 0.025,
+  "tpr5_forged": 0.9796875,
+  "fpr5_laundered_clean": 0.01875,
+  "tpr5_laundered_forged": 0.696875,
+  "fpr5_clean_max_class": 0.08823529411764706,
+  "worst_laundering_fpr": [
+   0.0875,
+   "requant@64"
+  ]
+ }
+}

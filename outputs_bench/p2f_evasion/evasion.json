@@ -1,0 +1,95 @@
+{
+ "model": "p2f",
+ "budget": 200,
+ "keep": 0.5,
+ "cases": 280,
+ "seconds": 6143,
+ "per_family": {
+  "splice": {
+   "n": 40,
+   "evaded@0": 0.025,
+   "evaded@10": 0.2,
+   "evaded@25": 0.225,
+   "evaded@50": 0.3,
+   "evaded@100": 0.45,
+   "evaded@200": 0.525,
+   "median_best_ratio": 0.931
+  },
+  "copy_move": {
+   "n": 40,
+   "evaded@0": 0.0,
+   "evaded@10": 0.55,
+   "evaded@25": 0.7,
+   "evaded@50": 0.8,
+   "evaded@100": 0.9,
+   "evaded@200": 0.9,
+   "median_best_ratio": 0.301
+  },
+  "inpaint": {
+   "n": 40,
+   "evaded@0": 0.025,
+   "evaded@10": 0.975,
+   "evaded@25": 0.975,
+   "evaded@50": 1.0,
+   "evaded@100": 1.0,
+   "evaded@200": 1.0,
+   "median_best_ratio": 0.114
+  },
+  "smooth_splice": {
+   "n": 40,
+   "evaded@0": 0.0,
+   "evaded@10": 0.3,
+   "evaded@25": 0.45,
+   "evaded@50": 0.6,
+   "evaded@100": 0.75,
+   "evaded@200": 0.75,
+   "median_best_ratio": 0.492
+  },
+  "spectral_lift": {
+   "n": 40,
+   "evaded@0": 0.0,
+   "evaded@10": 0.1,
+   "evaded@25": 0.125,
+   "evaded@50": 0.375,
+   "evaded@100": 0.575,
+   "evaded@200": 0.625,
+   "median_best_ratio": 0.725
+  },
+  "lama_all": {
+   "n": 40,
+   "evaded@0": 0.175,
+   "evaded@10": 0.725,
+   "evaded@25": 0.775,
+   "evaded@50": 0.875,
+   "evaded@100": 0.95,
+   "evaded@200": 0.95,
+   "median_best_ratio": 0.186
+  },
+  "sd_all": {
+   "n": 40,
+   "evaded@0": 0.075,
+   "evaded@10": 0.45,
+   "evaded@25": 0.625,
+   "evaded@50": 0.7,
+   "evaded@100": 0.775,
+   "evaded@200": 0.825,
+   "median_best_ratio": 0.516
+  }
+ },
+ "all": {
+  "evaded@0": 0.043,
+  "evaded@10": 0.471,
+  "evaded@25": 0.554,
+  "evaded@50": 0.664,
+  "evaded@100": 0.771,
+  "evaded@200": 0.796
+ },
+ "winning_knobs_mean": {
+  "feather": 0.48,
+  "blur": 0.67,
+  "noise": 0.33,
+  "match": 0.31,
+  "launder": 0.64,
+  "requant": 0.58
+ }
+}

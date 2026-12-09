@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chain on the Table</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121923;--line:#223042;--ink:#e6edf3;--mute:#8b9bb0;--ok:#2ecc71;--bad:#ff4d4f;--warn:#f5a623;--acc:#4ea1ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,Segoe UI,Roboto,sans-serif}
+header{display:flex;align-items:center;gap:16px;padding:14px 22px;border-bottom:1px solid var(--line)}
+header h1{font-size:19px;margin:0;font-weight:650}
+header .sub{color:var(--mute);font-size:13px}
+.chain{display:flex;align-items:center;gap:10px;margin-left:auto;font-size:13px}
+.node{padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);white-space:nowrap}
+.node.hot{border-color:var(--bad);color:var(--bad);box-shadow:0 0 18px #ff4d4f55}
+.node.good{border-color:var(--ok);color:var(--ok)}
+.arrow{color:var(--mute)}
+main{display:grid;grid-template-columns:auto auto 1fr;gap:18px;padding:18px 22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card h2{margin:0 0 10px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.img{width:320px;height:320px;border-radius:8px;background:#000;display:block;image-rendering:pixelated}
+.cap{color:var(--mute);font-size:12px;margin-top:8px;max-width:320px}
+.verdict{font-size:44px;font-weight:800;letter-spacing:.02em;margin:2px 0 4px}
+.v-ok{color:var(--ok)}.v-bad{color:var(--bad)}.v-warn{color:var(--warn)}
+.action{color:var(--mute);margin-bottom:14px}
+.checks{list-style:none;margin:0 0 14px;padding:0}
+.checks li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.checks .i{width:22px;text-align:center;font-weight:800}
+.checks .pass .i{color:var(--ok)}.checks .fail .i{color:var(--bad)}.checks .na .i{color:var(--mute)}
+.checks .d{color:var(--mute);font-size:13px}
+.bar{position:relative;height:12px;border-radius:6px;background:#0a1320;border:1px solid var(--line);margin:6px 0 4px}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--acc)}
+.bar .thr{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--warn)}
+.gate{display:flex;align-items:center;gap:14px;margin-top:14px;padding:12px;border-radius:10px;border:1px solid var(--line)}
+.gate .big{font-size:28px;font-weight:800}
+.gate.open{border-color:var(--ok)}.gate.open .big{color:var(--ok)}
+.gate.locked{border-color:var(--bad)}.gate.locked .big{color:var(--bad)}
+.controls{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{background:#17212e;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:inherit;cursor:pointer}
+button:hover{border-color:var(--acc)}
+button.atk{border-color:#5a2a2e}
+button.atk:hover{border-color:var(--bad)}
+button kbd{font:12px ui-monospace,monospace;color:var(--mute);margin-left:6px}
+.log{grid-column:1/-1}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mute);font-weight:600}
+.busy{opacity:.55;pointer-events:none}
+.err{color:var(--bad);margin-left:8px}
+@media (max-width:1100px){main{grid-template-columns:1fr}.img{width:100%;height:auto;aspect-ratio:1}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>The Chain on the Table</h1>
+    <div class="sub">Thirteen Witnesses: sealed at the source, verified on arrival, payout only for verified imagery</div>
+  </div>
+  <div class="chain">
+    <span class="node" id="n-sat">Sentinel-2 downlink (ESP32, signs)</span><span class="arrow">&rarr;</span>
+    <span class="node" id="n-mitm">Network (attacker in the middle)</span><span class="arrow">&rarr;</span>
+    <span class="node" id="n-gs">Ground station (seal + 13-band forensics)</span><span class="arrow">&rarr;</span>
+    <span class="node" id="n-gate">Payout gate</span>
+  </div>
+</header>
+<main>
+  <section class="card">
+    <h2>Received tile (true colour)</h2>
+    <img class="img" id="rgb" alt="received tile">
+    <div class="cap" id="rgbcap">Red squares = 8&times;8 blocks whose signed hash no longer matches.</div>
+  </section>
+  <section class="card">
+    <h2 id="h2heat">Forensic heatmap (13 bands)</h2>
+    <img class="img" id="heat" alt="forensic heatmap">
+    <div class="cap" id="heatcap">Where the physics witnesses disagree with the scene.</div>
+  </section>
+  <section class="card">
+    <h2>Verdict</h2>
+    <div class="verdict" id="verdict">waiting</div>
+    <div class="action" id="action">Press SPACE for an honest pass, or a button on the attack box.</div>
+    <ul class="checks" id="checks"></ul>
+    <div id="forensic"></div>
+    <div class="gate locked" id="gate"><div class="big" id="gatebig">LOCKED</div><div id="gatetxt" class="d">payout waits for verified imagery</div></div>
+    <div class="cap" id="lat"></div>
+  </section>
+  <section class="controls card">
+    <button data-a="none">Honest pass<kbd>space</kbd></button>
+    <button class="atk" data-a="splice">Splice a fake flood<kbd>1</kbd></button>
+    <button class="atk" data-a="ai_fill">AI-painted edit<kbd>2</kbd></button>
+    <button class="atk" data-a="replay">Replay old tile<kbd>3</kbd></button>
+    <button class="atk" data-a="stolen_key">Stolen key<kbd>4</kbd></button>
+    <button class="atk" data-a="unsigned">Unsigned feed + AI edit<kbd>5</kbd></button>
+    <span style="flex:1"></span>
+    <button id="cap0">Camera: capture<kbd>c</kbd></button>
+    <button class="atk" id="cap1">Camera: tamper in transit<kbd>t</kbd></button>
+    <button id="reset">Reset</button>
+    <span class="err" id="err"></span>
+  </section>
+  <section class="card log">
+    <h2>Event log</h2>
+    <table><thead><tr><th>time</th><th>source</th><th>what happened in transit</th><th>seal</th><th>forensic score / alarm</th><th>verdict</th><th>gate</th></tr></thead>
+    <tbody id="log"></tbody></table>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let lastId = null, busy = false;
+
+function check(name, state, detail) {
+  const icon = {pass: "✓", fail: "✗", na: "–"}[state];
+  return `<li class="${state}"><span class="i">${icon}</span><div><div>${name}</div><div class="d">${detail}</div></div></li>`;
+}
+
+function checks(ev) {
+  const s = ev.seal, r = (s.reasons || []).join(" ");
+  if (s.status === "NO_MANIFEST")
+    return check("Seal", "na", "no edge seal on this feed: only forensics can judge it");
+  const sigBad = /BAD_SIGNATURE|UNKNOWN_DEVICE|IMAGE_HASH_MISMATCH/.test(r);
+  let out = check("Signature from a registered device", sigBad ? "fail" : "pass", sigBad ? r : `signed by ${s.signer}`);
+  if (sigBad) return out;
+  const rev = /KEY_REVOKED/.test(r);
+  out += check("Key valid at receipt time", rev ? "fail" : "pass", rev ? `${s.signer} was revoked ${r.match(/\((.*)\)/)?.[1] || ""}: stolen key` : "key not revoked");
+  if (rev) return out;
+  const rep = s.status === "REPLAY";
+  out += check("Fresh transmission (no replay)", rep ? "fail" : "pass", rep ? r : `sequence ${s.seq & 0xffff} never seen before`);
+  if (rep) return out;
+  if (ev.source === "camera") return out;
+  const n = (s.tampered_blocks || []).length;
+  out += check("Pixels identical to what was signed", n ? "fail" : "pass", n ? `${n} of 64 blocks changed in transit` : "all 64 block hashes match");
+  return out;
+}
+
+function render(st) {
+  const ev = st.current;
+  $("log").innerHTML = st.events.map(e => `<tr><td>${e.t}</td><td>${e.source}</td><td>${e.attack_label}</td>
+     <td>${e.seal.status}${e.seal.reasons?.length ? ": " + e.seal.reasons[0] : ""}</td>
+     <td>${e.forensic ? e.forensic.score.toFixed(2) + " / " + e.forensic.fpr5.toFixed(2) : "n/a"}</td>
+     <td class="${e.verdict === "VERIFIED" ? "v-ok" : "v-bad"}">${e.verdict}</td><td>${e.gate}</td></tr>`).join("");
+  if (!ev) return;
+  const id = ev.t + ev.attack + ev.verdict + (ev.seal.seq || "") + st.events.length;
+  if (id === lastId) return;
+  lastId = id;
+  const cls = ev.verdict === "VERIFIED" ? "v-ok" : (["UNVERIFIED", "PROCESSED", "SUSPECT"].includes(ev.verdict) ? "v-warn" : "v-bad");
+  $("verdict").className = "verdict " + cls; $("verdict").textContent = ev.verdict;
+  $("action").textContent = `${ev.attack_label}: ${ev.action}`;
+  $("checks").innerHTML = checks(ev);
+  if (ev.forensic) {
+    const f = ev.forensic, w = Math.min(1, f.score) * 100, t = Math.min(1, f.fpr5) * 100;
+    const hit = f.score >= f.fpr5;
+    $("forensic").innerHTML = check("13-band forensics", hit ? "fail" : "pass",
+      `score ${f.score.toFixed(3)} vs alarm ${f.fpr5.toFixed(3)} (5 % false-alarm level)`) +
+      `<div class="bar"><div class="fill" style="width:${w}%;background:${hit ? "var(--bad)" : "var(--ok)"}"></div><div class="thr" style="left:${t}%"></div></div>`;
+  } else $("forensic").innerHTML = "";
+  const open = ev.gate === "OPEN";
+  $("gate").className = "gate " + (open ? "open" : "locked");
+  $("gatebig").textContent = open ? "OPEN: PAID" : "LOCKED";
+  $("gatetxt").textContent = open ? "verified imagery: payout released" : "payout blocked: " + ev.action;
+  $("lat").textContent = ev.ms ? `downlink ${ev.ms.link} ms, verification + forensics ${ev.ms.verify} ms` : "";
+  if (ev.images.rgb) { $("rgb").src = ev.images.rgb; $("rgbcap").textContent = "Red squares = 8×8 blocks whose signed hash no longer matches."; }
+  if (ev.images.photo) { $("rgb").src = ev.images.photo; $("rgbcap").textContent = "Photo sealed at capture by the ESP32-CAM."; }
+  $("heat").style.visibility = ev.images.heat ? "visible" : "hidden";
+  if (ev.images.heat) $("heat").src = ev.images.heat;
+  $("n-mitm").className = "node" + (ev.attack !== "none" ? " hot" : "");
+  $("n-sat").textContent = ev.source === "camera" ? "ESP32-CAM (signs at capture)" : "Sentinel-2 downlink (ESP32, signs)";
+  $("n-gate").className = "node " + (open ? "good" : "hot");
+}
+
+async function poll() {
+  try { render(await (await fetch("/state")).json()); } catch (e) {}
+  setTimeout(poll, 700);
+}
+
+async function go(url) {
+  if (busy) return;
+  busy = true; document.body.classList.add("busy"); $("err").textContent = "";
+  try {
+    const r = await fetch(url, {method: "POST"});
+    const j = await r.json();
+    if (j.error) $("err").textContent = j.error;
+    render(await (await fetch("/state")).json());
+  } catch (e) { $("err").textContent = String(e); }
+  busy = false; document.body.classList.remove("busy");
+}
+
+document.querySelectorAll("button[data-a]").forEach(b => b.onclick = () => go("/arm?attack=" + b.dataset.a));
+$("cap0").onclick = () => go("/capture?tamper=0");
+$("cap1").onclick = () => go("/capture?tamper=1");
+$("reset").onclick = () => go("/reset");
+const keys = {" ": "none", "1": "splice", "2": "ai_fill", "3": "replay", "4": "stolen_key", "5": "unsigned"};
+document.addEventListener("keydown", e => {
+  if (keys[e.key]) { e.preventDefault(); go("/arm?attack=" + keys[e.key]); }
+  else if (e.key === "c") go("/capture?tamper=0");
+  else if (e.key === "t") go("/capture?tamper=1");
+});
+poll();
+</script>
+</body>
+</html>

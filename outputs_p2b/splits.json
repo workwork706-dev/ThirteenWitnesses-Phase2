@@ -1,0 +1,7 @@
+{
+ "bench": 400,
+ "final": 2161,
+ "attacker": 1000,
+ "calib": 2000,
+ "train": 16039
+}
