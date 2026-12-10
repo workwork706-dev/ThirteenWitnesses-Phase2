@@ -18,7 +18,7 @@ EXPECT = {"none": ("INTACT", "VERIFIED", "PUBLISHED"), "splice": ("TAMPERED", "T
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--detector", default="outputs_p2e/detector.pkl")
     a = ap.parse_args()
-    keys = json.load(open(os.path.join(E.DEMO, "keys.json")))
+    keys = E.demo_keys()
     z = np.load(os.path.join(E.DEMO, "tiles.npz"))
     g = E.Ground(load_detector(a.detector), keys, z["tiles"], {"flood": z["flood"], "sd_fill": z["sd_fill"]},
                  E.EmuDownlink(keys, z["tiles"]))

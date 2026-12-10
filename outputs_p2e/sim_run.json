@@ -1,7 +1,7 @@
 {
  "events": [
   {
-   "t": 0.35,
+   "t": 0.7,
    "stage": 0,
    "actor": "Provider",
    "action": "a genuine signed tile is fetched from the hub through the network",
@@ -14,7 +14,7 @@
    "score": "0.20232"
   },
   {
-   "t": 0.35,
+   "t": 0.7,
    "stage": 1,
    "actor": "Attacker",
    "action": "studies the public pipeline: which checks run, what a tile and its manifest look like",
@@ -25,7 +25,7 @@
    "accepted": 0
   },
   {
-   "t": 0.36,
+   "t": 0.72,
    "stage": 2,
    "actor": "Attacker",
    "action": "builds the forgery offline: lake water spliced onto 40 % of a dry crop tile, seams blurred",
@@ -37,7 +37,7 @@
    "accepted": 0
   },
   {
-   "t": 0.71,
+   "t": 1.16,
    "stage": 3,
    "actor": "Attacker",
    "action": "sits in the network and swaps the tile in transit; the genuine signed manifest still travels with it",
@@ -53,7 +53,7 @@
    "score": "0.99997"
   },
   {
-   "t": 0.9,
+   "t": 1.55,
    "stage": 3,
    "actor": "Attacker",
    "action": "uploads the forged tile directly, without any manifest",
@@ -68,7 +68,7 @@
    "score": "0.99997"
   },
   {
-   "t": 1.31,
+   "t": 2.16,
    "stage": 3,
    "actor": "Attacker",
    "action": "signs the forgery with a home-made key that claims the hub's key id",
@@ -83,7 +83,7 @@
    "score": "0.99997"
   },
   {
-   "t": 1.57,
+   "t": 2.58,
    "stage": 4,
    "actor": "Attacker",
    "action": "adds sensor-like noise to the forgery to evade the forensic model, submits unsigned",
@@ -98,7 +98,7 @@
    "score": "0.99971"
   },
   {
-   "t": 1.88,
+   "t": 3.0,
    "stage": 5,
    "actor": "Insider",
    "action": "an insider at the hub signs the forgery with the real hub key: the seal is valid",
@@ -114,7 +114,7 @@
    "score": "0.99997"
   },
   {
-   "t": 1.97,
+   "t": 3.09,
    "stage": 6,
    "actor": "Defender",
    "action": "analyst confirms the SUSPECT alert: revokes key esa-hub-01; the hub re-keys as esa-hub-02 and re-signs its archive",
@@ -123,7 +123,7 @@
    "accepted": 0
   },
   {
-   "t": 2.2,
+   "t": 3.61,
    "stage": 6,
    "actor": "Attacker",
    "action": "keeps using the stolen key for a second forgery dated 1 August",
@@ -138,13 +138,12 @@
    "score": "0.99994"
   },
   {
-   "t": 2.53,
+   "t": 4.51,
    "stage": 7,
    "actor": "Attacker",
    "action": "downloads a genuine, already-accepted tile and its valid manifest and submits it again",
    "techniques": [
-    "T1565.001 Stored Data Manipulation",
-    "T1657 Financial Theft"
+    "T1565.001 Stored Data Manipulation"
    ],
    "note": "",
    "accepted": 0,
@@ -154,13 +153,12 @@
    "score": "0.20232"
   },
   {
-   "t": 2.79,
+   "t": 4.92,
    "stage": 7,
    "actor": "Attacker",
    "action": "changes every pixel by \u00b11 DN so the exact hash differs, and gets it re-signed under a new date (social engineering at the hub)",
    "techniques": [
-    "T1565.001 Stored Data Manipulation",
-    "T1657 Financial Theft"
+    "T1565.001 Stored Data Manipulation"
    ],
    "note": "",
    "accepted": 0,

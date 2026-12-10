@@ -1,6 +1,6 @@
-"""Replayable crop-insurance fraud demo (seal x forensics): python -m tw.demo [--out outputs/demo]
+"""Replayable seal x forensics demo: python -m tw.demo [--out outputs/demo]
 
-An authentic AnnualCrop tile is signed at the source; six claims are then submitted to the insurer's verifier.
+An authentic AnnualCrop tile is signed at the source; six submissions then go to the verifier.
 Reads only a handful of tiles from the dataset cache (streams the uncompressed .npy member of the npz).
 """
 import argparse, base64, io, os, pickle, shutil, sys, time, zipfile
@@ -109,7 +109,7 @@ def main():
     S = []
     f1, _ = forge_splice(crop[1])
     f2, _ = forge_splice(crop[2])
-    S.append(("1. Authentic signed tile", "Farmer submits the untouched, signed crop tile.", crop[0], env0))
+    S.append(("1. Authentic signed tile", "The untouched, signed crop tile is submitted.", crop[0], env0))
     S.append(("2. Edited after signing", f"Fraudster pastes {what}; keeps the old manifest.", f1, env1))
     S.append(("3. Manifest stripped", "Same forgery submitted without any manifest (unsigned).", f1, None))
     S.append(("4. Insider forges before signing", "Forgery made inside the pipeline, then legitimately signed.", f2,
@@ -163,9 +163,9 @@ main{{max-width:900px;margin:auto;padding:24px 16px}} h1{{margin:0 0 4px}} .sub{
 .badge{{color:#fff;font-weight:700;padding:4px 12px;border-radius:999px;letter-spacing:.04em}}
 table{{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0}} th{{text-align:left;color:var(--mut);font-weight:500;padding:3px 8px 3px 0}}
 td{{padding:3px 12px 3px 0}} img{{max-width:100%;background:#fff;border-radius:6px}}
-</style></head><body><main><h1>Crop-insurance fraud: seal &times; forensics</h1>
+</style></head><body><main><h1>Seal &times; forensics</h1>
 <p class="sub">An authentic Sentinel-2 13-band crop tile (EuroSAT-MS, class {CLASSES[0]}) is signed at the source with an
-Ed25519 manifest (per-band hashes, 8&times;8 Merkle blocks, robust fingerprint). The insurer verifies the seal, checks a
+Ed25519 manifest (per-band hashes, 8&times;8 Merkle blocks, robust fingerprint). The verifier checks the seal, checks a
 hash-chained replay ledger and always runs the 13-witness forensic detector. Thresholds: {thr_txt}.</p>
 {''.join(html_cards)}</main></body></html>"""
     p = os.path.join(a.out, "index.html")

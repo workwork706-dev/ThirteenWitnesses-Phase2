@@ -1,0 +1,12 @@
+file,ground_truth,verdict,seal,reasons,score,threshold_5pct,action,notes
+01_genuine_signed.npy,"genuine tile, with its manifest",VERIFIED,INTACT,,0.06437,0.52512,release,
+02_spliced_after_signing.npy,lake water pasted into 26x26 px after signing; the original manifest kept,TAMPERED,TAMPERED,CONTENT_EDITED,0.99998,0.52512,quarantine; analyst gets block map + heatmap,
+03_ai_fill_unsigned.npy,"part of the tile repainted by Stable Diffusion in all 13 bands, no manifest",TAMPERED,NO_MANIFEST,MANIFEST_MISSING,0.98663,0.52512,unsigned and forensically forged -> quarantine,
+04_spliced_unsigned.npy,"same splice, no manifest: forensics alone must catch it",TAMPERED,NO_MANIFEST,MANIFEST_MISSING,0.99998,0.52512,unsigned and forensically forged -> quarantine,
+05_genuine_unsigned.npy,"genuine tile, no manifest",UNVERIFIED,NO_MANIFEST,MANIFEST_MISSING,0.06437,0.52512,no provenance; forensics clean; policy decides (default: hold for manual check),
+06_genuine_13band.tif,"genuine tile as a 13-band GeoTIFF-style TIFF, no manifest",UNVERIFIED,NO_MANIFEST,MANIFEST_MISSING,0.06437,0.52512,no provenance; forensics clean; policy decides (default: hold for manual check),
+07_genuine_rgb.png,"genuine tile, true-colour PNG (3 bands only)",TAMPERED,NO_MANIFEST,MANIFEST_MISSING;RGB_ONLY,0.90657,0.67765,unsigned and forensically forged -> quarantine (RGB fallback),"RGB_FALLBACK(weaker evidence: 3 bands, no physics cross-checks)"
+08_ai_fill_rgb.png,"the Stable Diffusion fill, true-colour PNG",TAMPERED,NO_MANIFEST,MANIFEST_MISSING;RGB_ONLY,0.94095,0.67765,unsigned and forensically forged -> quarantine (RGB fallback),"RGB_FALLBACK(weaker evidence: 3 bands, no physics cross-checks)"
+09_wrong_band_order.npy,genuine tile with B8A after B8 (Copernicus product order) instead of last: a preparation mistake,UNVERIFIED,NO_MANIFEST,MANIFEST_MISSING,0.30845,0.52512,no provenance; forensics clean; policy decides (default: hold for manual check),
+10_l1c_offset_1000.npy,genuine tile with the +1000 DN offset of L1C products processed since Jan 2022 left in,UNVERIFIED,NO_MANIFEST,MANIFEST_MISSING,0.09289,0.52512,no provenance; forensics clean; policy decides (default: hold for manual check),
+11_twelve_bands_L2A.npy,"12 bands, as in an L2A product (no B10): not supported",REJECTED,,UNSUPPORTED_BANDS,,,quarantine; not parsed,

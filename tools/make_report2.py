@@ -157,13 +157,13 @@ def main():
     w("| Stage | What the fraudster does | ATT&CK / ATLAS technique | Our control | Verdict / reason | Course of action | Self-test cases |\n|---|---|---|---|---|---|---|")
     stc = {s.split(" ", 1)[0]: (n, p) for s, n, p in (st["stages"] if st else [])}
     cell = lambda k: f"{stc[k][1]}/{stc[k][0]} pass" if k in stc else "0"
-    w("| 1 Reconnaissance | learns the payout trigger and how we verify | T1594 Search Victim-Owned Websites | none; we assume the method is known | — | — | not observable |")
+    w("| 1 Reconnaissance | learns what the pipeline accepts and how we verify | T1594 Search Victim-Owned Websites | none; we assume the method is known | — | — | not observable |")
     w("| 2 Weaponization | builds and launders the forgery offline | T1587 Develop Capabilities; AML.T0043 Craft Adversarial Data | red-team benchmark builds the same weapons first; retraining | — | — | covered by the benchmark |")
     w(f"| 3 Delivery | rewrites the tile in transit, strips the seal, or signs with its own key | T1557 Adversary-in-the-Middle; T1565.002 Transmitted Data Manipulation; T1553 Subvert Trust Controls | input hardening, manifest and signer checks | REJECTED (input codes, UNKNOWN_SIGNER, BAD_SIGNATURE), NO_MANIFEST | deny | {cell('3')} |")
     w(f"| 4 Exploitation | forged pixels accepted as true; laundering to evade the model | T1565.001 Stored Data Manipulation; AML.T0015 Evade ML Model | per-band hashes, Merkle block map, six witnesses, fusion | TAMPERED (CONTENT_EDITED), SUSPECT | detect | {cell('4')} |")
     w(f"| 5 Installation | an insider signs the forgery with the real key | T1552.004 Unsecured Credentials: Private Keys; T1078 Valid Accounts | forensics on signed tiles; ledger registers only INTACT / PROCESSED; hash chain | SUSPECT (valid seal, forged pixels) | detect, degrade | {cell('5')} |")
     w(f"| 6 Command and control (adapted) | keeps the stolen key and repeats | T1078 Valid Accounts | trust list with revocation, re-keying | SIGNER_REVOKED | deny | {cell('6')} |")
-    w(f"| 7 Actions on objectives | the payout fires; the same evidence is claimed again | T1657 Financial Theft | verdict policy blocks the payout; replay ledger | REPLAY_MANIFEST / CONTENT / NEAR | disrupt | {cell('7')} |\n")
+    w(f"| 7 Actions on objectives | the forged tile is acted on; the same evidence is submitted again | T1565.001 Stored Data Manipulation | verdict policy quarantines it; replay ledger | REPLAY_MANIFEST / CONTENT / NEAR | disrupt | {cell('7')} |\n")
     w("Why both frameworks: the kill chain gives the order of the attack and the point where each control acts; MITRE "
       "ATT&CK names the IT techniques precisely and MITRE ATLAS names the attacks on the machine-learning model, which "
       "ATT&CK does not cover. Gaps we state rather than hide: stages 1 and 2 happen on the attacker's machine; stage 6 "
@@ -171,8 +171,8 @@ def main():
       "signed until the provider re-signs them, because manifests carry no trusted timestamp yet.\n")
     w("### 3.1 The chain, executed\n")
     w("`tw/sim.py` runs the chain against the live pipeline over HTTP on the laptop: a provider standing in for the "
-      "Sentinel-2 data hub serves signed tiles, a network service sits between hub and insurer, and the insurer's portal "
-      "verifies every claim and pays only on VERIFIED. A scripted attacker escalates through the stages, each step "
+      "Sentinel-2 data hub serves signed tiles, a network service sits between hub and receiver, and the receiver "
+      "verifies every tile and accepts only VERIFIED ones. A scripted attacker escalates through the stages, each step "
       "tagged with its technique. The dashboard plays the timeline (button \"Run the kill chain\").\n")
     SIM = load(f"outputs_{M}/sim_run.json")
     if SIM:

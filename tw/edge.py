@@ -315,6 +315,21 @@ def _png(im):
 
 
 # ---------------------------------------------------------------- provisioning
+def demo_keys():
+    """Throwaway demo keys (current, and an old one revoked 30 days ago), made on first use and kept out of git."""
+    kp = os.path.join(DEMO, "keys.json")
+    if os.path.exists(kp):
+        return json.load(open(kp))
+    mk = lambda kid, dev, rev=None: {"key_id": kid, "device": dev, "seed": os.urandom(32).hex(), "revoked_at": rev}
+    keys = {"sat-01": mk("sat-01", "tw-sat-01"),
+            "sat-01-2025": mk("sat-01-2025", "tw-sat-01", rev=time.time() - 86400 * 30)}
+    for k in keys.values():
+        k["pub"] = _pub_hex(k["seed"])
+    os.makedirs(DEMO, exist_ok=True)
+    json.dump(keys, open(kp, "w"), indent=1)
+    return keys
+
+
 def provision(detector, n_tiles=6):
     """Keys (current, and an old one revoked 30 days ago) and demo tiles (real bench tiles that have a Stable
     Diffusion fill)."""
@@ -356,16 +371,7 @@ def provision(detector, n_tiles=6):
     np.savez(os.path.join(DEMO, "tiles.npz"), tiles=tiles, sd_fill=fills, flood=flood,
              cls=np.array([c for _, c in pick]), src=np.array([int(M["src"][r]) for r, _ in pick]))
     # keys
-    kp = os.path.join(DEMO, "keys.json")
-    if os.path.exists(kp):
-        keys = json.load(open(kp))
-    else:
-        mk = lambda kid, dev, rev=None: {"key_id": kid, "device": dev, "seed": os.urandom(32).hex(), "revoked_at": rev}
-        keys = {"sat-01": mk("sat-01", "tw-sat-01"),
-                "sat-01-2025": mk("sat-01-2025", "tw-sat-01", rev=time.time() - 86400 * 30)}
-        for k in keys.values():
-            k["pub"] = _pub_hex(k["seed"])
-        json.dump(keys, open(kp, "w"), indent=1)
+    keys = demo_keys()
     print(json.dumps({"tiles": [c for _, c in pick], "keys": {k: v["pub"][:16] + "..." for k, v in keys.items()},
                       "revoked": "sat-01-2025", "out": DEMO}, indent=1))
 
@@ -426,7 +432,7 @@ def main(argv=None):
     if a.cmd == "provision":
         return provision(a.detector)
     from .cli import load_detector
-    keys = json.load(open(os.path.join(DEMO, "keys.json")))
+    keys = demo_keys()
     z = np.load(os.path.join(DEMO, "tiles.npz"))
     meta = {"flood": z["flood"], "sd_fill": z["sd_fill"], "cls": [str(c) for c in z["cls"]]}
     g = Ground(load_detector(a.detector), keys, z["tiles"], meta, EmuDownlink(keys, z["tiles"]))

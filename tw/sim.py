@@ -34,7 +34,7 @@ TECH = {
     "evade": ["AML.T0015 Evade ML Model"],
     "steal_key": ["T1552.004 Unsecured Credentials: Private Keys", "T1078 Valid Accounts"],
     "reuse_key": ["T1078 Valid Accounts"],
-    "replay": ["T1565.001 Stored Data Manipulation", "T1657 Financial Theft"],
+    "replay": ["T1565.001 Stored Data Manipulation"],
     "legit": [],
 }
 

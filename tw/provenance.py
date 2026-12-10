@@ -261,9 +261,9 @@ def verdict(seal, forensic_score, thr):
     """VERIFIED / PROCESSED / SUSPECT / TAMPERED / REJECTED. Forensics always runs; a valid seal never silences it."""
     s, high, mid = seal["status"], forensic_score >= thr["fpr1"], forensic_score >= thr["fpr5"]
     if s in ("REJECTED", "REPLAY"):
-        return "REJECTED", "quarantine; payout blocked"
+        return "REJECTED", "quarantine"
     if s == "TAMPERED":
-        return "TAMPERED", "quarantine; payout blocked; analyst gets block map + heatmap"
+        return "TAMPERED", "quarantine; analyst gets block map + heatmap"
     if s == "INTACT":
         if high:
             return "SUSPECT", "seal valid but pixels forged before signing (insider) -> escalate"

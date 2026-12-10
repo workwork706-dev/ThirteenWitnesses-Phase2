@@ -14,7 +14,7 @@ outputs_run.log
 *.pkl
 tests/_tmp_*/
 outputs/batch/
-demo_edge/
+demo_edge/keys.json
 firmware/*/secrets.h
 firmware/*/device_key.h
 report_v2/_scratch/

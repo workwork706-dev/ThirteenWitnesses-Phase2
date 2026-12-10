@@ -325,6 +325,55 @@ all: 40 attack cases and 9 controls with no attack).</p>
 </tr>
 </tbody>
 </table>
+<h3>1.6 Why Sentinel-2, and how the recipe moves to other sensors</h3>
+<p>We built and measured everything on <strong>Sentinel-2 L1C</strong> on purpose:</p>
+<ul>
+<li><strong>It has the most physics to check.</strong> 13 bands from 443 to 2,190 nm, sensed at three resolutions (10, 20 and 60 m),
+  three of them looking at the air rather than the ground (B1 aerosol, B9 water vapour, B10 cirrus). Each is a
+  constraint a forger must satisfy at the same time, and each witness in §4 is one of those constraints: band-from-band
+  physics, the resolution of each band, the atmosphere bands, sensor noise, clones, spectral outliers. With fewer bands
+  there are fewer witnesses: on RGB alone our fallback reaches AUC 0.892 against 0.995 on 13 bands (§7).</li>
+<li><strong>It is the track's reference data</strong> (EuroSAT-MS), and it is free, global, radiometrically calibrated at L1C and
+  archived since 2015. Anyone can reproduce our numbers and test with their own tiles.</li>
+<li><strong>The strongest sensor is the right place to build the recipe.</strong> Only the witness models encode Sentinel-2. The
+  input adapter, the seal (it hashes any pixel grid with any band count), the attack generators, the two boosters and
+  the conformal calibration are sensor-agnostic code. Moving to another sensor is the same five steps on its tiles:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What changes for a new sensor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Read the sensor</td>
+<td>band list, pixel size per band, noise level, atmosphere bands if any</td>
+</tr>
+<tr>
+<td>2. Re-fit the witnesses</td>
+<td>band-from-band regressions and resolution limits learnt from its clean tiles; witnesses whose bands do not exist are dropped</td>
+</tr>
+<tr>
+<td>3. Forge</td>
+<td>our attack code unchanged (splice, copy-move, resample, LaMa / diffusion fills, laundering, evasion)</td>
+</tr>
+<tr>
+<td>4. Train</td>
+<td>pixel and tile boosters on disjoint tiles, as in §5</td>
+</tr>
+<tr>
+<td>5. Calibrate</td>
+<td>conformal thresholds per land-cover class on its clean tiles, as in §5</td>
+</tr>
+</tbody>
+</table>
+<p>A sensor with fewer bands is a subset of this problem, so going down from Sentinel-2 (to Landsat 8/9, PlanetScope,
+  or RGB) removes witnesses; it does not need new ones. <strong>Not measured on another satellite yet.</strong></p>
+<p>The trained model, however, is Sentinel-2 L1C only. A tester must use 13-band L1C tiles (§8.1): an L2A product (12
+bands, no B10) is rejected, and imagery from another satellite carries different physics, so the model's verdict on it
+would mean nothing even if the band count matched.</p>
 <hr />
 <h2>2. Data, splits and the standard scenario</h2>
 <p><strong>Data.</strong> EuroSAT-MS, 21,600 tiles, 13 bands in L1C digital numbers (DN). The band order was checked against the
@@ -1878,13 +1927,13 @@ blurred. Each step is tagged with its MITRE ATT&amp;CK / ATLAS technique.</p>
 </tr>
 <tr>
 <td>A genuine, already-accepted tile submitted again</td>
-<td>T1565.001, T1657</td>
+<td>T1565.001</td>
 <td>REJECTED (<code>REPLAY_CONTENT</code>)</td>
 <td>7</td>
 </tr>
 <tr>
 <td>Same tile ±1 DN, re-signed under a new date</td>
-<td>T1565.001, T1657</td>
+<td>T1565.001</td>
 <td>REJECTED (<code>REPLAY_NEAR</code>)</td>
 <td>7</td>
 </tr>
@@ -2084,6 +2133,104 @@ exception: it contacts the timestamp server, and signing falls back to no timest
 <p><strong>Multi-window files.</strong> The thresholds are calibrated for <strong>one</strong> 64×64 window. A file with <em>k</em> windows can therefore
 have up to <em>k</em> times the false-alarm rate, and <code>summary.md</code> says how many files were multi-window. A full-scene
 heatmap with a scene-level false-alarm correction (sliding windows over a large Sentinel-2 crop) is future work.</p>
+<h3>8.1 Testing it yourself: samples and accepted inputs</h3>
+<p><strong>Steps.</strong> On Windows with Python 3.11: <code>py -3.11 -m venv .venv</code>, <code>.venv\Scripts\pip install -r requirements.txt</code>,
+<code>start_app.bat</code>. The browser opens <a href="http://127.0.0.1:8013">http://127.0.0.1:8013</a>; drop a file into <strong>Evidence</strong>, with its manifest if it has
+one. No GPU and no network are needed. The live attack panel downloads EuroSAT-MS once (about 1.8 GB).</p>
+<p><strong>Ready-made test files</strong> (<code>samples/</code>, built by <code>tools/make_samples.py</code> from one benchmark tile never used in training;
+the verdicts are what the deployed model returned, <code>samples/expected.csv</code>):</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Ground truth</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>01_genuine_signed.npy</code> + manifest</td>
+<td>genuine, signed at the source</td>
+<td>VERIFIED (score 0.06, alarm 0.53)</td>
+</tr>
+<tr>
+<td><code>02_spliced_after_signing.npy</code> + manifest</td>
+<td>26×26 px of lake water pasted in after signing</td>
+<td>TAMPERED (<code>CONTENT_EDITED</code>, block map)</td>
+</tr>
+<tr>
+<td><code>03_ai_fill_unsigned.npy</code></td>
+<td>Stable Diffusion repaint on all 13 bands, no manifest</td>
+<td>TAMPERED (forensics, 0.99)</td>
+</tr>
+<tr>
+<td><code>04_spliced_unsigned.npy</code></td>
+<td>the splice, no manifest</td>
+<td>TAMPERED (forensics, 1.00)</td>
+</tr>
+<tr>
+<td><code>05_genuine_unsigned.npy</code>, <code>06_genuine_13band.tif</code></td>
+<td>genuine, no manifest (<code>.npy</code> and TIFF)</td>
+<td>UNVERIFIED: clean, held</td>
+</tr>
+<tr>
+<td><code>07_genuine_rgb.png</code></td>
+<td>genuine, 3 bands only</td>
+<td>TAMPERED: an RGB-fallback <strong>false alarm</strong> (0.91 &gt; 0.68)</td>
+</tr>
+<tr>
+<td><code>08_ai_fill_rgb.png</code></td>
+<td>the Stable Diffusion fill, 3 bands</td>
+<td>TAMPERED (0.94)</td>
+</tr>
+<tr>
+<td><code>09_wrong_band_order.npy</code></td>
+<td>genuine, B8A after B8</td>
+<td>UNVERIFIED, score 0.31 instead of 0.06</td>
+</tr>
+<tr>
+<td><code>10_l1c_offset_1000.npy</code></td>
+<td>genuine, +1000 DN offset left in</td>
+<td>UNVERIFIED, score 0.09 instead of 0.06</td>
+</tr>
+<tr>
+<td><code>11_twelve_bands_L2A.npy</code></td>
+<td>12 bands (L2A, no B10)</td>
+<td>REJECTED (<code>UNSUPPORTED_BANDS</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>The signed samples use a throwaway key whose private half was discarded; <code>start_app.bat</code> adds its public key to the
+trust list. The app keeps a replay ledger, so uploading <code>01</code> twice gives REJECTED (<code>REPLAY_MANIFEST</code>) the second time.</p>
+<p><strong>Accepted inputs.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sentinel-2 L1C, 13 bands on the 10 m grid, uint16 DN, order B1–B12 then B8A, <code>.npy</code> or TIFF, 64×64 px or more</td>
+<td>Full pipeline: what we trained and measured. Up to 64 MB per upload in the app, 4,096 px a side in batch mode. Each extra 64×64 window adds false-alarm risk (see above)</td>
+</tr>
+<tr>
+<td>The same in Copernicus order (B8A after B8), as reflectance, with the post-2022 +1000 DN offset, or as 13 single-band TIFFs</td>
+<td>Full pipeline after <code>tools/s2_prepare.py</code>, which reorders, rescales, removes the offset (<code>--offset 1000</code>) and warns when B10 shows the offset is still in</td>
+</tr>
+<tr>
+<td>PNG / JPEG</td>
+<td>RGB fallback (§7): weaker evidence, can raise an alarm, never clears a tile</td>
+</tr>
+<tr>
+<td>L2A (12 bands), other satellites, 1-band, 4-band exports</td>
+<td>Rejected by band count; a 4-band file is read as RGB plus alpha, so the band meaning is wrong: do not use</td>
+</tr>
+</tbody>
+</table>
+<p>Not tested yet: full post-2022 Copernicus downloads end to end. Rows 09 and 10 are a single tile each and show the
+direction of a preparation error, not a measured rate.</p>
 <hr />
 <h2>9. Metrics, efficiency and accessibility</h2>
 <p>All figures are on one laptop: Intel64 Family 6 Model 158 (8 logical CPUs), Windows 11, Python 3.11. <strong>No GPU is

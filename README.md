@@ -10,6 +10,72 @@
 blocks changed, and which physical witnesses disagree. A forger who pastes a patch, clones, or lets an AI repaint the
 tile, or an insider who signs a doctored tile, is stopped at the step where it happens.
 
+## Test it yourself
+
+Windows, Python 3.11, no GPU. About five minutes from clone to first verdict.
+
+```bat
+py -3.11 -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+start_app.bat
+```
+
+The browser opens <http://127.0.0.1:8013>. In **Evidence**, drop a file from [`samples/`](samples/) (and, for 01 and
+02, its `<file>.manifest.json`). [`samples/README.md`](samples/README.md) lists the ground truth and the verdict
+each file got:
+
+| Try | Ground truth | You should see |
+|---|---|---|
+| `01_genuine_signed.npy` + manifest | genuine, signed | VERIFIED |
+| `02_spliced_after_signing.npy` + manifest | a patch pasted in after signing | TAMPERED, red 8×8 blocks where the patch is |
+| `03_ai_fill_unsigned.npy` | Stable Diffusion repaint on all 13 bands, no seal | TAMPERED by forensics alone |
+| `05_genuine_unsigned.npy` / `06_genuine_13band.tif` | genuine, no seal | UNVERIFIED (clean, but held: nothing proves its origin) |
+| `07_genuine_rgb.png` | genuine, but only 3 bands | a false alarm: why we ask for 13 bands (below) |
+| `11_twelve_bands_L2A.npy` | 12 bands (L2A) | REJECTED, `UNSUPPORTED_BANDS` |
+
+Other ways in:
+
+- **The verification dashboard:** `python -m tw.edge serve`, then <http://127.0.0.1:8090>. Space and keys 1-5 send a
+  genuine tile or an attack (splice, Stable Diffusion repaint, replay, revoked key, unsigned); the screen shows the
+  image, how we knew, and the verdict.
+- **Live attack panel** (in the app): click on one of four real signed tiles to forge it yourself. The first use
+  downloads EuroSAT-MS from Hugging Face once (about 1.8 GB, about 4 GB on disk with its cache; `TW_DATA` sets where).
+- **A whole folder:** `python -m tw.batch <folder> --keydir samples/trust` writes `outputs/batch/results.csv`.
+- **Your own Sentinel-2 image:** see the next section first.
+
+### What to upload, and what will not work
+
+The detector reads the physics of **Sentinel-2 L1C**, so a test image must be one:
+
+| Input | Works? |
+|---|---|
+| Sentinel-2 **L1C, all 13 bands**, every band on the 10 m grid, uint16 DN, band order B1 B2 B3 B4 B5 B6 B7 B8 B9 B10 B11 B12 **B8A**, 64×64 px or larger, as `.npy` or TIFF | **Yes.** This is what the model was trained and measured on. Up to 64 MB in the app (about 1,500×1,500 px), up to 4,096 px a side in batch mode. Thresholds are set per 64×64 window, so a large image has a higher chance of one false alarm |
+| The same, but in Copernicus product order (B8A after B8), as float reflectance, or with the +1000 DN offset of products processed since 25 Jan 2022 | **Yes, after** `python tools/s2_prepare.py <file-or-folder-or-zip> out.npy [--offset 1000]`. It reorders the bands, converts reflectance to DN, removes the offset, and also accepts a folder or zip of 13 single-band TIFFs (e.g. a Copernicus Browser download of all raw L1C bands). It warns when B10 shows the offset is still in |
+| PNG or JPEG (RGB) | **Weaker.** The RGB fallback runs (AUC 0.892, about 6 % false alarms). It can raise an alarm but never clears a tile; `07_genuine_rgb.png` is one of its false alarms |
+| Sentinel-2 **L2A** (12 bands, no B10) | **No:** rejected, `UNSUPPORTED_BANDS` |
+| Landsat, PlanetScope, aerial or any other sensor | **No.** Other band sets and other physics: rejected by band count, or meaningless if forced into 13 bands. The method transfers; this trained model does not (see "Why Sentinel-2") |
+| 4-band exports (e.g. B2 B3 B4 B8) | **No.** Read as RGB plus alpha, with the band meaning wrong. Use all 13 bands |
+
+Not measured yet: full post-2022 Copernicus downloads end to end. Our measured tiles are EuroSAT-MS (2017-2018). On
+the sample tile, the wrong band order raised the score from 0.06 to 0.31 and the leftover offset to 0.09 (alarm at
+0.53): both are preparation errors to avoid, not tested rates.
+
+## Why Sentinel-2
+
+- **It has the most physics to check.** 13 bands from 443 to 2,190 nm, sensed at three resolutions (10, 20 and 60
+  m), including three bands that see the air rather than the ground (B1 aerosol, B9 water vapour, B10 cirrus). Each
+  of those is a constraint a forger must satisfy at once: that is what our six witnesses check. A sensor with fewer
+  bands gives fewer witnesses, and RGB gives almost none (AUC 0.892 against 0.995).
+- **It is the reference data of this track** (EuroSAT-MS), free and open, global, calibrated (L1C), and archived
+  since 2015, so every result here can be reproduced by anyone.
+- **Building on the strongest sensor makes the others easier, not harder.** Every part of the pipeline except the
+  witness models is sensor-agnostic: the seal hashes any pixel grid with any number of bands; the attack generators,
+  the two boosters and the conformal calibration are the same code. Moving to another sensor is the same recipe on
+  its tiles: (1) read its band list, pixel sizes and noise; (2) re-fit the witnesses on its clean tiles; (3) forge
+  with our attack code; (4) train both boosters on disjoint tiles; (5) calibrate the thresholds per land-cover class.
+  A sensor with fewer bands is a subset of this problem: its witnesses are a subset of ours. Not measured on another
+  satellite yet.
+
 ## Start the app
 
 ```bat
