@@ -1,0 +1,105 @@
+2026-12-09T18:09:11+01:00
+detector: outputs_p2e/detector.pkl (default)
+D:\CIS - GRSS\thirteen-witnesses-p2\tw\provenance.py:73: ResourceWarning: unclosed file <_io.BufferedWriter name='D:\\CIS - GRSS\\thirteen-witnesses-p2\\tests\\_tmp_vussz9_m/keys\\eo-signer-01.key'>
+  open(os.path.join(self.keydir, f"{key_id}.key"), "wb").write(sk.private_bytes(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\CIS - GRSS\thirteen-witnesses-p2\tw\provenance.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\CIS - GRSS\\thirteen-witnesses-p2\\tests\\_tmp_vussz9_m/keys\\trust_list.json' mode='w' encoding='cp1252'>
+  json.dump(trust, open(os.path.join(self.keydir, "trust_list.json"), "w"), indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\CIS - GRSS\thirteen-witnesses-p2\tw\provenance.py:91: ResourceWarning: unclosed file <_io.BufferedReader name='D:\\CIS - GRSS\\thirteen-witnesses-p2\\tests\\_tmp_vussz9_m/keys\\eo-signer-01.key'>
+  return serialization.load_pem_private_key(open(os.path.join(self.keydir, f"{key_id}.key"), "rb").read(),
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\CIS - GRSS\thirteen-witnesses-p2\tw\provenance.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\CIS - GRSS\\thirteen-witnesses-p2\\tests\\_tmp_vussz9_m/keys\\trust_list.json' mode='r' encoding='cp1252'>
+  return json.load(open(p)) if os.path.exists(p) else {}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\CIS - GRSS\thirteen-witnesses-p2\tw\provenance.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\CIS - GRSS\\thirteen-witnesses-p2\\tests\\_tmp_vussz9_m/keys\\trust_list.json' mode='r' encoding='cp1252'>
+  return json.load(open(p)) if os.path.exists(p) else {}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\CIS - GRSS\thirteen-witnesses-p2\tw\rgb.py:294: ResourceWarning: unclosed file <_io.TextIOWrapper name='outputs_rgb\\rgb_train.json' mode='r' encoding='cp1252'>
+  self.threshold = json.load(open(os.path.join(model_dir, "rgb_train.json")))["threshold"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_forensics_ran (tests.test_io_batch.TestBatch.test_forensics_ran) ... ok
+test_named_rejections (tests.test_io_batch.TestBatch.test_named_rejections) ... ok
+test_one_row_per_file_and_csv_written (tests.test_io_batch.TestBatch.test_one_row_per_file_and_csv_written) ... ok
+test_rgb_path (tests.test_io_batch.TestBatch.test_rgb_path) ... ok
+test_seal_outcomes (tests.test_io_batch.TestBatch.test_seal_outcomes) ... ok
+test_window_counts (tests.test_io_batch.TestBatch.test_window_counts) ... ok
+test_named_rejections (tests.test_io_batch.TestRead.test_named_rejections) ... [ WARN:0@36.170] global grfmt_png.cpp:793 cv::PngDecoder::readFromStreamOrBuffer PNG input buffer is incomplete
+ok
+test_npy_chw (tests.test_io_batch.TestRead.test_npy_chw) ... ok
+test_png_alpha_dropped (tests.test_io_batch.TestRead.test_png_alpha_dropped) ... ok
+test_png_jpeg_rgb (tests.test_io_batch.TestRead.test_png_jpeg_rgb) ... ok
+test_tiff_chw (tests.test_io_batch.TestRead.test_tiff_chw) ... ok
+test_tiff_hwc_as_eurosat (tests.test_io_batch.TestRead.test_tiff_hwc_as_eurosat) ... ok
+test_windows (tests.test_io_batch.TestRead.test_windows) ... ok
+test_wrong_extension_is_read_by_content (tests.test_io_batch.TestRead.test_wrong_extension_is_read_by_content) ... ok
+D:\CIS - GRSS\thirteen-witnesses-p2\tw\provenance.py:73: ResourceWarning: unclosed file <_io.BufferedWriter name='D:\\CIS - GRSS\\thirteen-witnesses-p2\\tests\\_tmp_dy9r0a0h\\keys\\eo-signer-01.key'>
+  open(os.path.join(self.keydir, f"{key_id}.key"), "wb").write(sk.private_bytes(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\CIS - GRSS\thirteen-witnesses-p2\tw\provenance.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\CIS - GRSS\\thirteen-witnesses-p2\\tests\\_tmp_dy9r0a0h\\keys\\trust_list.json' mode='w' encoding='cp1252'>
+  json.dump(trust, open(os.path.join(self.keydir, "trust_list.json"), "w"), indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_edited_after_signing (tests.test_service.TestService.test_edited_after_signing) ... D:\CIS - GRSS\thirteen-witnesses-p2\tw\provenance.py:91: ResourceWarning: unclosed file <_io.BufferedReader name='D:\\CIS - GRSS\\thirteen-witnesses-p2\\tests\\_tmp_dy9r0a0h\\keys\\eo-signer-01.key'>
+  return serialization.load_pem_private_key(open(os.path.join(self.keydir, f"{key_id}.key"), "rb").read(),
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\CIS - GRSS\thirteen-witnesses-p2\tw\provenance.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\CIS - GRSS\\thirteen-witnesses-p2\\tests\\_tmp_dy9r0a0h\\keys\\trust_list.json' mode='r' encoding='cp1252'>
+  return json.load(open(p)) if os.path.exists(p) else {}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_junk_and_speed (tests.test_service.TestService.test_junk_and_speed) ... ok
+test_live_attack_panel (tests.test_service.TestService.test_live_attack_panel) ... D:\CIS - GRSS\thirteen-witnesses-p2\tw\provenance.py:73: ResourceWarning: unclosed file <_io.BufferedWriter name='C:\\Users\\dhiaz\\AppData\\Local\\Temp\\tw_demo_7389d0ab\\keys\\demo-signer.key'>
+  open(os.path.join(self.keydir, f"{key_id}.key"), "wb").write(sk.private_bytes(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\CIS - GRSS\thirteen-witnesses-p2\tw\provenance.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\dhiaz\\AppData\\Local\\Temp\\tw_demo_7389d0ab\\keys\\trust_list.json' mode='w' encoding='cp1252'>
+  json.dump(trust, open(os.path.join(self.keydir, "trust_list.json"), "w"), indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\CIS - GRSS\thirteen-witnesses-p2\tw\provenance.py:91: ResourceWarning: unclosed file <_io.BufferedReader name='C:\\Users\\dhiaz\\AppData\\Local\\Temp\\tw_demo_7389d0ab\\keys\\demo-signer.key'>
+  return serialization.load_pem_private_key(open(os.path.join(self.keydir, f"{key_id}.key"), "rb").read(),
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\CIS - GRSS\thirteen-witnesses-p2\tw\provenance.py:73: ResourceWarning: unclosed file <_io.BufferedWriter name='C:\\Users\\dhiaz\\AppData\\Local\\Temp\\tw_demo_5rkpjejo\\keys\\demo-signer.key'>
+  open(os.path.join(self.keydir, f"{key_id}.key"), "wb").write(sk.private_bytes(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\CIS - GRSS\thirteen-witnesses-p2\tw\provenance.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\dhiaz\\AppData\\Local\\Temp\\tw_demo_5rkpjejo\\keys\\trust_list.json' mode='w' encoding='cp1252'>
+  json.dump(trust, open(os.path.join(self.keydir, "trust_list.json"), "w"), indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\CIS - GRSS\thirteen-witnesses-p2\tw\provenance.py:91: ResourceWarning: unclosed file <_io.BufferedReader name='C:\\Users\\dhiaz\\AppData\\Local\\Temp\\tw_demo_5rkpjejo\\keys\\demo-signer.key'>
+  return serialization.load_pem_private_key(open(os.path.join(self.keydir, f"{key_id}.key"), "rb").read(),
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\CIS - GRSS\thirteen-witnesses-p2\tw\provenance.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\dhiaz\\AppData\\Local\\Temp\\tw_demo_5rkpjejo\\keys\\trust_list.json' mode='r' encoding='cp1252'>
+  return json.load(open(p)) if os.path.exists(p) else {}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\CIS - GRSS\thirteen-witnesses-p2\tw\provenance.py:168: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\dhiaz\\AppData\\Local\\Temp\\tw_demo_5rkpjejo\\ledger.jsonl' mode='a' encoding='cp1252'>
+  open(self.path, "a").write(json.dumps(e) + "\n")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\CIS - GRSS\thirteen-witnesses-p2\tw\provenance.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\dhiaz\\AppData\\Local\\Temp\\tw_demo_5rkpjejo\\keys\\trust_list.json' mode='r' encoding='cp1252'>
+  return json.load(open(p)) if os.path.exists(p) else {}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\CIS - GRSS\thirteen-witnesses-p2\tw\provenance.py:135: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\dhiaz\\AppData\\Local\\Temp\\tw_demo_5rkpjejo\\ledger.jsonl' mode='r' encoding='cp1252'>
+  return [json.loads(l) for l in open(self.path) if l.strip()]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\CIS - GRSS\thirteen-witnesses-p2\tw\provenance.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\dhiaz\\AppData\\Local\\Temp\\tw_demo_5rkpjejo\\keys\\trust_list.json' mode='r' encoding='cp1252'>
+  return json.load(open(p)) if os.path.exists(p) else {}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_page_and_health (tests.test_service.TestService.test_page_and_health) ... D:\CIS - GRSS\thirteen-witnesses-p2\tw\provenance.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\CIS - GRSS\\thirteen-witnesses-p2\\tests\\_tmp_dy9r0a0h\\keys\\trust_list.json' mode='r' encoding='cp1252'>
+  return json.load(open(p)) if os.path.exists(p) else {}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_signed_clean_then_replay (tests.test_service.TestService.test_signed_clean_then_replay) ... D:\CIS - GRSS\thirteen-witnesses-p2\tw\provenance.py:91: ResourceWarning: unclosed file <_io.BufferedReader name='D:\\CIS - GRSS\\thirteen-witnesses-p2\\tests\\_tmp_dy9r0a0h\\keys\\eo-signer-01.key'>
+  return serialization.load_pem_private_key(open(os.path.join(self.keydir, f"{key_id}.key"), "rb").read(),
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\CIS - GRSS\thirteen-witnesses-p2\tw\provenance.py:168: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\CIS - GRSS\\thirteen-witnesses-p2\\tests\\_tmp_dy9r0a0h\\ledger.jsonl' mode='a' encoding='cp1252'>
+  open(self.path, "a").write(json.dumps(e) + "\n")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\CIS - GRSS\thirteen-witnesses-p2\tw\provenance.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\CIS - GRSS\\thirteen-witnesses-p2\\tests\\_tmp_dy9r0a0h\\keys\\trust_list.json' mode='r' encoding='cp1252'>
+  return json.load(open(p)) if os.path.exists(p) else {}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\CIS - GRSS\thirteen-witnesses-p2\tw\provenance.py:135: ResourceWarning: unclosed file <_io.TextIOWrapper name='D:\\CIS - GRSS\\thirteen-witnesses-p2\\tests\\_tmp_dy9r0a0h\\ledger.jsonl' mode='r' encoding='cp1252'>
+  return [json.loads(l) for l in open(self.path) if l.strip()]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 48.518s
+
+OK

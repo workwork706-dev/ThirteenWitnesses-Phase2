@@ -1,0 +1,28 @@
+{
+ "overall_auc": 0.9731566658194004,
+ "standard_auc": 0.9983472525552359,
+ "fpr": {
+  "fpr1": 0.007866728366496992,
+  "fpr5": 0.047200370198981954
+ },
+ "per_attack_auc": {
+  "copy_move": 0.9981,
+  "copy_move_small": 0.9774,
+  "generate": 0.997,
+  "generate_small": 0.8666,
+  "inpaint": 0.9967,
+  "inpaint_small": 0.865,
+  "lama_all": 0.9773,
+  "lama_rgb": 1.0,
+  "resample_splice": 1.0,
+  "resample_splice_small": 0.9998,
+  "rgb_only": 0.9674,
+  "rgb_only_small": 0.8765,
+  "smooth_splice": 0.9993,
+  "smooth_splice_small": 0.996,
+  "spectral_lift": 1.0,
+  "spectral_lift_small": 1.0,
+  "splice": 1.0,
+  "splice_small": 0.9998
+ }
+}

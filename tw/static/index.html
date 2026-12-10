@@ -89,8 +89,8 @@ pre{white-space:pre-wrap;color:var(--muted);font-size:12px}
   <div class="muted" style="font-size:13px">A real attacker against the running pipeline: the hub serves signed Sentinel-2 tiles over HTTP, the attacker sits on the network, steals a key and replays evidence. Every step is real code; only the satellite link is simulated.</div>
   <div style="display:flex;gap:14px;align-items:center;margin-top:12px;flex-wrap:wrap">
    <button id="simgo" style="width:auto;margin:0;padding:10px 22px">Run the kill chain</button>
-   <div class="kpi"><span>Paid to the honest farmer</span><b id="kh" style="color:var(--green)">0 TND</b></div>
-   <div class="kpi"><span>Paid to the attacker</span><b id="ka" style="color:var(--red)">0 TND</b></div>
+   <div class="kpi"><span>Genuine tile accepted</span><b id="kh" style="color:var(--green)">—</b></div>
+   <div class="kpi"><span>Forgeries accepted</span><b id="ka" style="color:var(--red)">0</b></div>
    <div class="kpi"><span>Attacks stopped</span><b id="ks">0</b></div>
   </div>
   <div class="chain" id="simchain"></div>
@@ -114,7 +114,7 @@ pre{white-space:pre-wrap;color:var(--muted);font-size:12px}
     </select>
     <label for="sz">Size: <span id="szv">16</span> px</label><input type="range" id="sz" min="4" max="40" value="16" style="width:100%">
     <label><input type="checkbox" id="strip"> Strip the signed manifest (unsigned submission)</label>
-    <label><input type="checkbox" id="led"> Double-claim check (ledger remembers earlier claims)</label>
+    <label><input type="checkbox" id="led"> Replay check (ledger remembers tiles already seen)</label>
     <button id="reset" style="background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:400">Reset demo ledger</button>
    </div>
   </div>
@@ -181,18 +181,18 @@ function simStrip(hits,cur){$("simchain").innerHTML=STAGES.map((s,i)=>{const n=i
 simStrip(new Set(),0);
 $("simgo").onclick=async()=>{
  const b=$("simgo");b.disabled=true;b.textContent="Running…";const tb=$("tl").querySelector("tbody");tb.innerHTML="";
- ["kh","ka"].forEach(k=>$(k).textContent="0 TND");$("ks").textContent="0";simStrip(new Set(),0);
+ $("kh").textContent="—";$("ka").textContent="0";$("ks").textContent="0";simStrip(new Set(),0);
  try{const r=await fetch("/sim/run",{method:"POST"});const j=await r.json();if(!r.ok)throw new Error(j.detail||r.status);
   let hon=0,att=0,stop=0;const hits=new Set();
   for(const e of j.events){
    await new Promise(res=>setTimeout(res,900));
-   if(e.actor==="Salma")hon+=e.paid;else att+=e.paid;
+   const acc=e.accepted||0;if(e.actor==="Provider")hon+=acc;else att+=acc;
    if(e.stopped_at){stop++;hits.add(e.stopped_at)}
    simStrip(hits,e.stopped_at||e.stage);
-   const res=e.verdict?`<b class="${e.verdict}">${e.verdict}</b>${e.stopped_at?" · stopped at "+e.stopped_at:""}${e.reasons?"<br><span class='muted'>"+esc(e.reasons)+"</span>":""}${e.paid?"<br>paid "+e.paid.toLocaleString()+" TND":""}`:`<span class="muted">${esc(e.note||"")}</span>`;
+   const res=e.verdict?`<b class="${e.verdict}">${e.verdict}</b>${e.stopped_at?" · stopped at "+e.stopped_at:""}${e.reasons?"<br><span class='muted'>"+esc(e.reasons)+"</span>":""}${e.accepted?"<br>accepted":""}`:`<span class="muted">${esc(e.note||"")}</span>`;
    const tr=document.createElement("tr");tr.className="new";
    tr.innerHTML=`<td>${e.t.toFixed(1)} s</td><td>${e.stage||"—"}</td><td>${esc(e.actor)}</td><td>${esc(e.action)}</td><td>${e.techniques.map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</td><td>${res}</td>`;
-   tb.appendChild(tr);$("kh").textContent=hon.toLocaleString()+" TND";$("ka").textContent=att.toLocaleString()+" TND";$("ks").textContent=stop}
+   tb.appendChild(tr);$("kh").textContent=hon?"yes":"no";$("ka").textContent=att;$("ks").textContent=stop}
  }catch(e){$("err").textContent="Simulation error: "+e.message}finally{b.disabled=false;b.textContent="Run the kill chain"}};
 function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 </script>

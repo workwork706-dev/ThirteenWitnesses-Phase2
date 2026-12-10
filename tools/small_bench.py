@@ -2,6 +2,7 @@
 
     python tools/small_bench.py check            # re-forge a sample of frozen benchmark cases, must match bit for bit
     python tools/small_bench.py build            # -> D:/tw_data/bench/bench/small_classical_X.npy + _meta.npz
+    python tools/small_bench.py build final      # same on the sealed final split (needs TW_OPEN_FINAL=yes)
 
 Every classical family is re-run with its region size scaled to 25-60 % (edits roughly 3 to 19 px across instead of
 12 to 32). Same attacker-side ranges and regression as the frozen benchmark (tw.bench.build, seed 7), different
@@ -51,15 +52,17 @@ def check(n=120):
     return not bad
 
 
-def build(seed=31):
-    _, state, src, atk, y = frozen_jobs()
+def build(split="bench", seed=31):
+    if split == "final" and os.environ.get("TW_OPEN_FINAL") != "yes":
+        sys.exit("the final split is sealed")
+    _, state, src, atk, y = frozen_jobs(split)
     rng = np.random.default_rng(seed)
     jobs, meta = [], []
     for gi in src:
         for a in ALL:
             jobs.append((int(gi), a + "~s", int(rng.choice(atk)), int(rng.integers(2**31)), None))
             meta.append((a + "_small", int(gi)))
-    d = bench_dir("bench")
+    d = bench_dir(split)
     BX = np.lib.format.open_memmap(os.path.join(d, "small_classical_X.part.npy"), "w+", np.uint16, (len(jobs), 13, 64, 64))
     masks = np.zeros((len(jobs), 512), np.uint8)
     t0 = time.time()
@@ -78,4 +81,4 @@ def build(seed=31):
 
 
 if __name__ == "__main__":
-    {"check": check, "build": build}[sys.argv[1]]()
+    {"check": check, "build": build}[sys.argv[1]](*sys.argv[2:3])

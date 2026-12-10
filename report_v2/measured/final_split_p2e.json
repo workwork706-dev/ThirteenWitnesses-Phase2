@@ -1,0 +1,276 @@
+{
+ "model": "p2e",
+ "opened": "2026-12-09, once, after the freeze",
+ "sources": {
+  "bench": 400,
+  "final": 2161
+ },
+ "cases": {
+  "bench": 9520,
+  "final": 42979
+ },
+ "bench": {
+  "overall_auc_8_classical": 0.9949945312499999,
+  "standard_auc": 0.99874,
+  "far_fpr5": 0.03,
+  "far_fpr1": 0.0075,
+  "caught_fpr5": {
+   "copy_move": 0.9925,
+   "copy_move_small": 0.8975,
+   "generate": 0.985,
+   "generate_small": 0.49,
+   "inpaint": 0.98,
+   "inpaint_small": 0.5225,
+   "lama_all": 0.855,
+   "lama_rgb": 1.0,
+   "resample_splice": 1.0,
+   "resample_splice_small": 0.9975,
+   "rgb_only": 0.855,
+   "rgb_only_small": 0.585,
+   "smooth_splice": 0.9975,
+   "smooth_splice_small": 0.9775,
+   "spectral_lift": 1.0,
+   "spectral_lift_small": 1.0,
+   "splice": 0.9975,
+   "splice_small": 0.9975
+  },
+  "caught_fpr1": {
+   "copy_move": 0.94,
+   "copy_move_small": 0.7025,
+   "generate": 0.88,
+   "generate_small": 0.2225,
+   "inpaint": 0.8725,
+   "inpaint_small": 0.285,
+   "lama_all": 0.5425,
+   "lama_rgb": 1.0,
+   "resample_splice": 0.9925,
+   "resample_splice_small": 0.9875,
+   "rgb_only": 0.7025,
+   "rgb_only_small": 0.375,
+   "smooth_splice": 0.9475,
+   "smooth_splice_small": 0.8725,
+   "spectral_lift": 1.0,
+   "spectral_lift_small": 1.0,
+   "splice": 0.9925,
+   "splice_small": 0.9775
+  },
+  "auc": {
+   "copy_move": 0.9989437499999999,
+   "copy_move_small": 0.9781156249999999,
+   "generate": 0.9977812500000001,
+   "generate_small": 0.867603125,
+   "inpaint": 0.9970812499999999,
+   "inpaint_small": 0.8876843750000001,
+   "lama_all": 0.9764687500000001,
+   "lama_rgb": 1.0,
+   "resample_splice": 0.9999687500000001,
+   "resample_splice_small": 0.9999250000000001,
+   "rgb_only": 0.96699375,
+   "rgb_only_small": 0.873140625,
+   "smooth_splice": 0.9992625,
+   "smooth_splice_small": 0.9977,
+   "spectral_lift": 1.0,
+   "spectral_lift_small": 1.0,
+   "splice": 0.9999250000000001,
+   "splice_small": 0.9993375
+  },
+  "small_all_caught_fpr5": 0.8084375,
+  "small_classical_caught_fpr5": 0.8084375,
+  "launder_clean_far": {
+   "blur": 0.029166666666666667,
+   "noise": 0.029166666666666667,
+   "requant": 0.11666666666666667,
+   "resample": 0.025
+  },
+  "launder_forged_caught": {
+   "blur": 0.675,
+   "noise": 0.7791666666666667,
+   "requant": 0.6958333333333333,
+   "resample": 0.6416666666666667
+  },
+  "ci95": {
+   "overall_auc_8_classical": [
+    0.993288203125,
+    0.996466328125
+   ],
+   "far_fpr5": [
+    0.015,
+    0.0475
+   ]
+  },
+  "far_fpr5_per_class": {
+   "AnnualCrop": {
+    "n": 47,
+    "far_fpr5": 0.0851063829787234
+   },
+   "Forest": {
+    "n": 41,
+    "far_fpr5": 0.0
+   },
+   "HerbaceousVegetation": {
+    "n": 47,
+    "far_fpr5": 0.0
+   },
+   "Highway": {
+    "n": 37,
+    "far_fpr5": 0.10810810810810811
+   },
+   "Industrial": {
+    "n": 36,
+    "far_fpr5": 0.0
+   },
+   "Pasture": {
+    "n": 25,
+    "far_fpr5": 0.0
+   },
+   "PermanentCrop": {
+    "n": 36,
+    "far_fpr5": 0.0
+   },
+   "Residential": {
+    "n": 52,
+    "far_fpr5": 0.019230769230769232
+   },
+   "River": {
+    "n": 34,
+    "far_fpr5": 0.08823529411764706
+   },
+   "SeaLake": {
+    "n": 45,
+    "far_fpr5": 0.0
+   }
+  }
+ },
+ "final": {
+  "overall_auc_8_classical": 0.994807861846057,
+  "standard_auc": 0.9983472525552359,
+  "far_fpr5": 0.035168903285515966,
+  "far_fpr1": 0.0041647385469689956,
+  "caught_fpr5": {
+   "copy_move": 0.992596020360944,
+   "copy_move_small": 0.8986580286904211,
+   "generate": 0.985654789449329,
+   "generate_small": 0.5099490976399815,
+   "inpaint": 0.982415548357242,
+   "inpaint_small": 0.5178158260064785,
+   "lama_all": 0.8736695974086072,
+   "lama_rgb": 1.0,
+   "resample_splice": 1.0,
+   "resample_splice_small": 0.999074502545118,
+   "rgb_only": 0.8519204072188802,
+   "rgb_only_small": 0.5955576122165664,
+   "smooth_splice": 0.993984266543267,
+   "smooth_splice_small": 0.972697825080981,
+   "spectral_lift": 1.0,
+   "spectral_lift_small": 1.0,
+   "splice": 1.0,
+   "splice_small": 0.998149005090236
+  },
+  "caught_fpr1": {
+   "copy_move": 0.9416936603424341,
+   "copy_move_small": 0.7056918093475243,
+   "generate": 0.8681166126793152,
+   "generate_small": 0.22350763535400278,
+   "inpaint": 0.8722813512262841,
+   "inpaint_small": 0.2637667746413697,
+   "lama_all": 0.5913928736695974,
+   "lama_rgb": 1.0,
+   "resample_splice": 0.99537251272559,
+   "resample_splice_small": 0.984729291994447,
+   "rgb_only": 0.7056918093475243,
+   "rgb_only_small": 0.36464599722350766,
+   "smooth_splice": 0.956501619620546,
+   "smooth_splice_small": 0.8838500694123091,
+   "spectral_lift": 1.0,
+   "spectral_lift_small": 0.994909763998149,
+   "splice": 0.994909763998149,
+   "splice_small": 0.983803794539565
+  },
+  "auc": {
+   "copy_move": 0.9980884044933522,
+   "copy_move_small": 0.9773770262923077,
+   "generate": 0.9970149387966092,
+   "generate_small": 0.8665979574386804,
+   "inpaint": 0.9966956614469495,
+   "inpaint_small": 0.8650001788038814,
+   "lama_all": 0.9773240275370825,
+   "lama_rgb": 0.9999942183176118,
+   "resample_splice": 0.9999730188155218,
+   "resample_splice_small": 0.9998434663027491,
+   "rgb_only": 0.967413581514548,
+   "rgb_only_small": 0.8764564753879134,
+   "smooth_splice": 0.9993130504777277,
+   "smooth_splice_small": 0.9960262711082265,
+   "spectral_lift": 1.0,
+   "spectral_lift_small": 0.9999796570434488,
+   "splice": 0.999964239223747,
+   "splice_small": 0.9997578117488497
+  },
+  "small_all_caught_fpr5": 0.8114877371587228,
+  "small_classical_caught_fpr5": 0.8114877371587228,
+  "launder_clean_far": {
+   "blur": 0.020833333333333332,
+   "noise": 0.03333333333333333,
+   "requant": 0.14583333333333334,
+   "resample": 0.025
+  },
+  "launder_forged_caught": {
+   "blur": 0.675,
+   "noise": 0.6916666666666667,
+   "requant": 0.6916666666666667,
+   "resample": 0.6541666666666667
+  },
+  "ci95": {
+   "overall_auc_8_classical": [
+    0.9941438871503393,
+    0.9955175058100554
+   ],
+   "far_fpr5": [
+    0.027521980564553447,
+    0.04257288292457196
+   ]
+  },
+  "far_fpr5_per_class": {
+   "AnnualCrop": {
+    "n": 239,
+    "far_fpr5": 0.05439330543933055
+   },
+   "Forest": {
+    "n": 240,
+    "far_fpr5": 0.0125
+   },
+   "HerbaceousVegetation": {
+    "n": 237,
+    "far_fpr5": 0.03375527426160337
+   },
+   "Highway": {
+    "n": 200,
+    "far_fpr5": 0.035
+   },
+   "Industrial": {
+    "n": 199,
+    "far_fpr5": 0.04020100502512563
+   },
+   "Pasture": {
+    "n": 159,
+    "far_fpr5": 0.050314465408805034
+   },
+   "PermanentCrop": {
+    "n": 202,
+    "far_fpr5": 0.034653465346534656
+   },
+   "Residential": {
+    "n": 242,
+    "far_fpr5": 0.03305785123966942
+   },
+   "River": {
+    "n": 199,
+    "far_fpr5": 0.05527638190954774
+   },
+   "SeaLake": {
+    "n": 244,
+    "far_fpr5": 0.012295081967213115
+   }
+  }
+ }
+}

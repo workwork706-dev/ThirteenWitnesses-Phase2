@@ -19,3 +19,4 @@ firmware/*/secrets.h
 firmware/*/device_key.h
 report_v2/_scratch/
 _scratch/
+firmware/*/tiles.h

@@ -1,0 +1,26 @@
+tile 0 none        seal INTACT      verdict VERIFIED   release PUBLISHED score 0.064/0.525 seal intact + forensics clean                    ok
+tile 1 splice      seal TAMPERED    verdict TAMPERED   release HELD      score 1.000/0.485 PIXELS_CHANGED_AFTER_SIGNING(16 of 64 blocks)    ok
+tile 2 ai_fill     seal TAMPERED    verdict TAMPERED   release HELD      score 0.947/0.525 PIXELS_CHANGED_AFTER_SIGNING(13 of 64 blocks)    ok
+tile 0 replay      seal REPLAY      verdict REJECTED   release HELD      score 0.064/0.525 REPLAY(seq 1 already used)                       ok
+tile 3 stolen_key  seal REJECTED    verdict REJECTED   release HELD      score 1.000/0.566 KEY_REVOKED(2026-11-09)                          ok
+tile 0 unsigned    seal NO_MANIFEST verdict TAMPERED   release HELD      score 0.987/0.525 NO_EDGE_SEAL                                     ok
+tile 1 none        seal INTACT      verdict VERIFIED   release PUBLISHED score 0.018/0.566 seal intact + forensics clean                    ok
+tile 2 splice      seal TAMPERED    verdict TAMPERED   release HELD      score 1.000/0.525 PIXELS_CHANGED_AFTER_SIGNING(16 of 64 blocks)    ok
+tile 3 ai_fill     seal TAMPERED    verdict TAMPERED   release HELD      score 0.980/0.566 PIXELS_CHANGED_AFTER_SIGNING(8 of 64 blocks)     ok
+tile 1 replay      seal REPLAY      verdict REJECTED   release HELD      score 0.018/0.566 REPLAY(seq 6 already used)                       ok
+tile 0 stolen_key  seal REJECTED    verdict REJECTED   release HELD      score 1.000/0.525 KEY_REVOKED(2026-11-09)                          ok
+tile 1 unsigned    seal NO_MANIFEST verdict TAMPERED   release HELD      score 0.997/0.566 NO_EDGE_SEAL                                     ok
+tile 2 none        seal INTACT      verdict VERIFIED   release PUBLISHED score 0.044/0.525 seal intact + forensics clean                    ok
+tile 3 splice      seal TAMPERED    verdict TAMPERED   release HELD      score 1.000/0.566 PIXELS_CHANGED_AFTER_SIGNING(16 of 64 blocks)    ok
+tile 0 ai_fill     seal TAMPERED    verdict TAMPERED   release HELD      score 0.987/0.525 PIXELS_CHANGED_AFTER_SIGNING(10 of 64 blocks)    ok
+tile 2 replay      seal REPLAY      verdict REJECTED   release HELD      score 0.044/0.525 REPLAY(seq 11 already used)                      ok
+tile 1 stolen_key  seal REJECTED    verdict REJECTED   release HELD      score 1.000/0.485 KEY_REVOKED(2026-11-09)                          ok
+tile 2 unsigned    seal NO_MANIFEST verdict TAMPERED   release HELD      score 0.947/0.525 NO_EDGE_SEAL                                     ok
+tile 3 none        seal INTACT      verdict VERIFIED   release PUBLISHED score 0.029/0.566 seal intact + forensics clean                    ok
+tile 0 splice      seal TAMPERED    verdict TAMPERED   release HELD      score 1.000/0.525 PIXELS_CHANGED_AFTER_SIGNING(16 of 64 blocks)    ok
+tile 1 ai_fill     seal TAMPERED    verdict TAMPERED   release HELD      score 0.997/0.566 PIXELS_CHANGED_AFTER_SIGNING(14 of 64 blocks)    ok
+tile 3 replay      seal REPLAY      verdict REJECTED   release HELD      score 0.029/0.566 REPLAY(seq 16 already used)                      ok
+tile 2 stolen_key  seal REJECTED    verdict REJECTED   release HELD      score 1.000/0.525 KEY_REVOKED(2026-11-09)                          ok
+tile 3 unsigned    seal NO_MANIFEST verdict TAMPERED   release HELD      score 0.980/0.566 NO_EDGE_SEAL                                     ok
+
+24/24 passed   one emulated pass end-to-end: 300 ms

@@ -3,7 +3,7 @@
     python -m unittest tests.test_io_batch -v      (from the repository root)
 
 Uses real EuroSAT tiles when the cache exists (TW_DATA), a synthetic tile otherwise. Tests that need a trained
-detector are skipped when TW_DETECTOR (default outputs_p2a/detector.pkl) is missing.
+detector are skipped when TW_DETECTOR (default outputs_p2e/detector.pkl, the deployed model) is missing.
 """
 import csv, json, os, shutil, tempfile, unittest
 
@@ -17,7 +17,7 @@ from tw import provenance as P
 from tw.data import DATA_DIR
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DETECTOR = os.environ.get("TW_DETECTOR", os.path.join(ROOT, "outputs_p2a", "detector.pkl"))
+DETECTOR = os.environ.get("TW_DETECTOR", os.path.join(ROOT, "outputs_p2e", "detector.pkl"))
 PASS = "pw-test"
 
 

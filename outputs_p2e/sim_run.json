@@ -1,43 +1,43 @@
 {
  "events": [
   {
-   "t": 0.41,
+   "t": 0.35,
    "stage": 0,
-   "actor": "Salma",
-   "action": "claims flood payout for her flooded field; insurer fetches the signed tile from the hub",
+   "actor": "Provider",
+   "action": "a genuine signed tile is fetched from the hub through the network",
    "techniques": [],
    "note": "",
-   "paid": 25000,
+   "accepted": 1,
    "verdict": "VERIFIED",
    "reasons": "",
    "stopped_at": 0,
    "score": "0.20232"
   },
   {
-   "t": 0.41,
+   "t": 0.35,
    "stage": 1,
    "actor": "Attacker",
-   "action": "reads the insurer's public policy page: payout fires when the evidence tile shows water on the field",
+   "action": "studies the public pipeline: which checks run, what a tile and its manifest look like",
    "techniques": [
     "T1594 Search Victim-Owned Websites"
    ],
    "note": "not observable by the defender",
-   "paid": 0
+   "accepted": 0
   },
   {
-   "t": 0.43,
+   "t": 0.36,
    "stage": 2,
    "actor": "Attacker",
-   "action": "builds the forgery offline: lake water spliced onto 40 % of Ali's dry field, seams blurred",
+   "action": "builds the forgery offline: lake water spliced onto 40 % of a dry crop tile, seams blurred",
    "techniques": [
     "T1587 Develop Capabilities",
     "AML.T0043 Craft Adversarial Data"
    ],
    "note": "offline; covered by our red-team benchmark",
-   "paid": 0
+   "accepted": 0
   },
   {
-   "t": 0.86,
+   "t": 0.71,
    "stage": 3,
    "actor": "Attacker",
    "action": "sits in the network and swaps the tile in transit; the genuine signed manifest still travels with it",
@@ -46,14 +46,14 @@
     "T1565.002 Transmitted Data Manipulation"
    ],
    "note": "",
-   "paid": 0,
+   "accepted": 0,
    "verdict": "TAMPERED",
    "reasons": "CONTENT_EDITED",
    "stopped_at": 4,
    "score": "0.99997"
   },
   {
-   "t": 1.18,
+   "t": 0.9,
    "stage": 3,
    "actor": "Attacker",
    "action": "uploads the forged tile directly, without any manifest",
@@ -61,14 +61,14 @@
     "T1565.001 Stored Data Manipulation"
    ],
    "note": "",
-   "paid": 0,
+   "accepted": 0,
    "verdict": "TAMPERED",
    "reasons": "MANIFEST_MISSING",
    "stopped_at": 4,
    "score": "0.99997"
   },
   {
-   "t": 1.68,
+   "t": 1.31,
    "stage": 3,
    "actor": "Attacker",
    "action": "signs the forgery with a home-made key that claims the hub's key id",
@@ -76,14 +76,14 @@
     "T1553 Subvert Trust Controls"
    ],
    "note": "",
-   "paid": 0,
+   "accepted": 0,
    "verdict": "REJECTED",
    "reasons": "BAD_SIGNATURE",
    "stopped_at": 3,
    "score": "0.99997"
   },
   {
-   "t": 2.07,
+   "t": 1.57,
    "stage": 4,
    "actor": "Attacker",
    "action": "adds sensor-like noise to the forgery to evade the forensic model, submits unsigned",
@@ -91,14 +91,14 @@
     "AML.T0015 Evade ML Model"
    ],
    "note": "",
-   "paid": 0,
+   "accepted": 0,
    "verdict": "TAMPERED",
    "reasons": "MANIFEST_MISSING",
    "stopped_at": 4,
    "score": "0.99971"
   },
   {
-   "t": 2.42,
+   "t": 1.88,
    "stage": 5,
    "actor": "Insider",
    "action": "an insider at the hub signs the forgery with the real hub key: the seal is valid",
@@ -107,54 +107,54 @@
     "T1078 Valid Accounts"
    ],
    "note": "",
-   "paid": 0,
+   "accepted": 0,
    "verdict": "SUSPECT",
    "reasons": "",
    "stopped_at": 5,
    "score": "0.99997"
   },
   {
-   "t": 2.51,
+   "t": 1.97,
    "stage": 6,
    "actor": "Defender",
    "action": "analyst confirms the SUSPECT alert: revokes key esa-hub-01; the hub re-keys as esa-hub-02 and re-signs its archive",
    "techniques": [],
    "note": "manual response",
-   "paid": 0
+   "accepted": 0
   },
   {
-   "t": 2.97,
+   "t": 2.2,
    "stage": 6,
    "actor": "Attacker",
-   "action": "keeps using the stolen key for a second claim on 1 August",
+   "action": "keeps using the stolen key for a second forgery dated 1 August",
    "techniques": [
     "T1078 Valid Accounts"
    ],
    "note": "",
-   "paid": 0,
+   "accepted": 0,
    "verdict": "REJECTED",
    "reasons": "SIGNER_REVOKED",
    "stopped_at": 6,
    "score": "0.99994"
   },
   {
-   "t": 3.4,
+   "t": 2.53,
    "stage": 7,
    "actor": "Attacker",
-   "action": "downloads Salma's genuine, already-paid flood tile and its valid manifest and claims it as his own",
+   "action": "downloads a genuine, already-accepted tile and its valid manifest and submits it again",
    "techniques": [
     "T1565.001 Stored Data Manipulation",
     "T1657 Financial Theft"
    ],
    "note": "",
-   "paid": 0,
+   "accepted": 0,
    "verdict": "REJECTED",
    "reasons": "REPLAY_CONTENT",
    "stopped_at": 7,
    "score": "0.20232"
   },
   {
-   "t": 4.1,
+   "t": 2.79,
    "stage": 7,
    "actor": "Attacker",
    "action": "changes every pixel by \u00b11 DN so the exact hash differs, and gets it re-signed under a new date (social engineering at the hub)",
@@ -163,15 +163,15 @@
     "T1657 Financial Theft"
    ],
    "note": "",
-   "paid": 0,
+   "accepted": 0,
    "verdict": "REJECTED",
    "reasons": "REPLAY_NEAR",
    "stopped_at": 7,
    "score": "0.06056"
   }
  ],
- "attacker_paid": 0,
- "honest_paid": 25000,
+ "attacker_accepted": 0,
+ "honest_accepted": 1,
  "attempts": 7,
  "stopped_at_stages": [
   3,

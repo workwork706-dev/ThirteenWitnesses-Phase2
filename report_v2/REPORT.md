@@ -3,8 +3,9 @@
 **Final-phase technical report.** TSYP14 Technical Challenge "Ground Truth Under Attack: Securing the Earth Observation
 Chain", Track 3 "Trust the Pixel".
 
-Team: [[TEAM NAME]] · Members: [[MEMBERS]] · Status of this document: draft of 8 December 2026. Every number comes from a result file in the repository, and each table names its file. Results that do not
-exist yet are marked `[[PENDING: ...]]`.
+Team: **3 Hours** · Members: [[MEMBERS]] · Status of this document: submission version, 9 December 2026. Every number comes from a result file in the
+repository, and each table names its file. What we did not do is stated as such and listed as future work (§11,
+Appendix B).
 
 > Fakes are made for human eyes. Satellites have thirteen.
 
@@ -32,6 +33,7 @@ never used in training, 5,520 classical cases, 1,600 generative-fill cases and 3
 | What | Result | Source |
 |---|---|---|
 | Overall AUC, 8 classical attack families | **0.9950** (95 % CI 0.9933–0.9965) | `report_v2/measured/p2e_vs_p2c.json` |
+| **Sealed final split** (2,161 tiles, opened once after the freeze): AUC, 8 classical families | **0.9948** (benchmark 0.9950), false alarms 3.5 % | `report_v2/measured/final_split_p2e.json` |
 | Standard-scenario AUC (splice, resampled splice, copy-move, inpaint, generate) | **0.9987** | same |
 | False alarms on clean tiles at the 5 % / 1 % thresholds | **3.0 %** (CI 1.5–4.75 %) / **0.75 %** | same |
 | LaMa inpainting on all 13 bands: caught at 5 % | **85.5 %** (Phase 1 recipe: 23.8 %) | same, `outputs_bench/p2a_all` |
@@ -40,7 +42,7 @@ never used in training, 5,520 classical cases, 1,600 generative-fill cases and 3
 | Score-querying attacker, 280 forgeries: evaded within 10 / 200 queries | **23.9 % / 67.5 %** (p2c: 70.0 % / 93.9 %) | `outputs_bench/{p2e,p2c}_evasion/evasion.json` |
 | RGB-only fallback (PNG/JPEG/3-band input), overall AUC | **0.892** (Phase 1 RGB baseline 0.710) | `outputs_rgb/rgb_bench.json`, `outputs/results.json` |
 | Provenance adversarial self-test | **49 / 49** cases pass | `outputs/security_selftest.md` |
-| Kill-chain simulation over HTTP | attacker paid 0 in 7 attempts; honest claim paid | `outputs_p2e/sim_run.json` |
+| Kill-chain simulation over HTTP | 0 of 7 forgeries accepted; the genuine tile VERIFIED | `outputs_p2e/sim_run.json` |
 | Service `/verify` latency, laptop CPU | median **164 ms**, p95 196 ms (p2c; p2e analyses at the same speed, ratio 1.01) | `outputs_p2c/service_latency.json`, `report_v2/measured/speed_paired.json` |
 
 Where we are weak, stated up front (details in §11):
@@ -53,7 +55,7 @@ Where we are weak, stated up front (details in §11):
 - **Requantized clean tiles.** p2e raises false alarms on authentic tiles requantized to coarse DN steps (11.7 %
   against 5.0 % for p2c, §6.3). A fix (p2f) removed this but doubled score-guided evasion, so we did not ship it.
 - **Strong laundering.** After heavy blur or requantization, detection drops to 54–60 % (§6.6).
-- **Missing data.** No real flood scenes yet. All forgeries are ours: the jury's held-out patches are the first
+- **Missing data.** No real disaster scenes yet. All forgeries are ours: the jury's held-out patches are the first
   outside test.
 
 ### How this report maps to the challenge
@@ -83,20 +85,21 @@ We chose the **imagery** segment (Track 3): *was this image altered or falsely a
 data is **EuroSAT-MS**: Sentinel-2 L1C patches, 64×64 px at 10 m, all 13 bands, 10 land-cover classes. We use the
 Hugging Face mirror (`blanchon/EuroSAT_MSI`), 21,600 tiles in all.
 
-Our standard scenario is **parametric crop insurance**. A payout fires automatically when satellite evidence shows
-the insured field flooded, burned or bare. A fraudster edits a healthy field to look flooded, or an insider signs a
-doctored tile, and the payout fires. The failure is silent, as the challenge statement describes: the pipeline keeps
-running and the analyst sees a plausible image.
+Our standard scenario is a **pipeline that takes a Sentinel-2 tile as evidence and acts on it**. A forger edits the
+pixels (a pasted patch, a clone, an AI fill), or an insider signs a doctored tile, and the pipeline accepts it. The
+failure is silent, as the challenge statement describes: the pipeline keeps running and the analyst sees a plausible
+image. Our output for each tile is the verdict, and how we knew: which check failed, which 8×8 blocks changed, and
+which physical witnesses disagree.
 
 ### 1.2 Assets, adversaries, entry points
 
 | Element | Our answer |
 |---|---|
-| Asset | Integrity and origin of a Sentinel-2 tile used as claim evidence, and the time it was acquired |
+| Asset | Integrity and origin of a Sentinel-2 tile used as evidence, and the time it was acquired |
 | Adversary A: fraudster | Edits pixels with common tools (splice, clone, inpainting, diffusion fill), strips metadata, has no keys |
 | Adversary B: informed forger | Knows Sentinel-2 physics and our method. Edits all 13 bands, predicts the invisible bands from RGB, launders, and may query our score (§6.8) |
 | Adversary C: insider | Sits in the processing chain. Signs a forged tile with a real key, replays an old tile under a new date, or keeps using a stolen key |
-| Entry points | Distribution (hub → network → claim portal), processing pipeline, archive |
+| Entry points | Distribution (hub → network → receiver), processing pipeline, archive |
 | Out of scope | Compromise of the satellite or of ESA's ground segment. Our "provider" in the simulation is our own server (§6.10) |
 
 ### 1.3 Post-capture integrity is not semantic truth
@@ -105,12 +108,12 @@ The Track 3 brief asks teams to keep two questions apart, and we do:
 
 - **Post-capture integrity**: are these the pixels that were captured and signed? The seal answers this exactly for
   signed tiles. Forensics estimates it for unsigned tiles.
-- **Semantic truth**: does the scene show what the claim says, for example a real flood on that field on that date?
-  A perfectly authentic tile can still be the wrong evidence: an old flood, a neighbour's field, or a cloud-covered
-  date. We cover only the parts of this that are attacks: replayed or re-dated tiles (exact and near-duplicate
-  replay, §3.4) and the date claim bound by a trusted timestamp. Whether a real flood is visible on the field is the
-  insurer's agronomic model's job, not ours. A real disaster must also not trigger our forgery alarm; that test on
-  real flood scenes is `[[PENDING: real Copernicus flood scenes, false-alarm rate per event type]]`.
+- **Semantic truth**: does the scene show what its metadata says, for example that place on that date?
+  A perfectly authentic tile can still be the wrong evidence: an old acquisition, a neighbouring area, or a
+  cloud-covered date. We cover only the parts of this that are attacks: replayed or re-dated tiles (exact and near-duplicate
+  replay, §3.4) and the date claim bound by a trusted timestamp. What the scene shows is the downstream
+  model's job, not ours. A real disaster must also not trigger our forgery alarm; we have **not** tested that on real
+  disaster scenes yet (future work, §11).
 
 ### 1.4 STRIDE
 
@@ -131,13 +134,13 @@ all: 40 attack cases and 9 controls with no attack).
 
 | Stage | What the fraudster does | Our control | Verdict / reason | Self-test cases |
 |---|---|---|---|---|
-| 1 Reconnaissance | Learns the payout trigger and how we verify | None. We assume the attacker knows our method | — | 0 (not observable) |
+| 1 Reconnaissance | Learns what the pipeline accepts and how we verify | None. We assume the attacker knows our method | — | 0 (not observable) |
 | 2 Weaponization | Builds the forgery offline and launders it | None directly. Our red-team benchmark builds the same weapons first and we train on them | — | 0 (covered by §6) |
 | 3 Delivery | Submits the tile: seal kept, stripped, re-signed, or the file malformed | Input adapter, manifest and signer checks, C2PA trust chain | REJECTED (`BAD_SIGNATURE`, `UNKNOWN_SIGNER`, `C2PA_UNTRUSTED_SIGNER`, `BAD_SHAPE`, `NON_FINITE`, …), NO_MANIFEST | 22 |
 | 4 Exploitation | Forged pixels accepted as true | Per-band hashes, Merkle block map, the six witnesses | TAMPERED (`CONTENT_EDITED`, `C2PA_DATA_HASH_MISMATCH`), SUSPECT | 7 |
 | 5 Installation | The forged tile becomes a trusted record; an insider signs it | Forensics on signed tiles; the ledger registers only INTACT/PROCESSED tiles; ledger hash chain | SUSPECT (valid seal, forged pixels) | 2 |
 | 6 Command and control | A stolen key is kept and reused | Trust list with revocation, judged against the trusted timestamp | `SIGNER_REVOKED`, `SIGNED_BEFORE_REVOCATION` | 4 |
-| 7 Actions on objectives | The payout fires, or the same evidence is claimed twice | Verdict policy blocks the payout; replay ledger | `REPLAY_MANIFEST`, `REPLAY_CONTENT`, `REPLAY_NEAR` | 5 |
+| 7 Actions on objectives | The forged tile is acted on, or the same evidence is submitted twice | Verdict policy quarantines it; replay ledger | `REPLAY_MANIFEST`, `REPLAY_CONTENT`, `REPLAY_NEAR` | 5 |
 
 ---
 
@@ -248,7 +251,7 @@ The PKI is a test PKI, generated locally. A real deployment would use the data p
 
 | Seal | Forensic score ≥ 1 % thr. | ≥ 5 % thr. | below | Action |
 |---|---|---|---|---|
-| REJECTED or REPLAY | REJECTED | REJECTED | REJECTED | quarantine, payout blocked |
+| REJECTED or REPLAY | REJECTED | REJECTED | REJECTED | quarantine |
 | TAMPERED | TAMPERED | TAMPERED | TAMPERED | quarantine; analyst gets the block map and heatmap |
 | INTACT | **SUSPECT** (insider) | VERIFIED | VERIFIED | escalate / release |
 | PROCESSED | SUSPECT | SUSPECT | PROCESSED | analyst / release with a note |
@@ -278,7 +281,7 @@ single witness reaches the full model's AUC of 0.977; the best alone, resolution
 resolution witness costs the most (AUC 0.912), and removing the atmosphere witness costs the most on held-out families
 (0.905 versus 0.943). Baselines on the same cases: ELA on RGB (Forensically-style) 0.576, an isolation forest on band
 statistics (PyOD-style) 0.534, and an RGB-only learner with the same booster 0.710. This ablation was **not re-run on
-the Phase 2 models** `[[PENDING: ablation + leave-one-family-out re-run on p2e (plan A8)]]`.
+the Phase 2 models**; re-running it and the leave-one-family-out test on p2e is future work (§11).
 
 ---
 
@@ -546,7 +549,7 @@ Training on laundered negatives removed the Phase 1 failure in which benign proc
 went from 90 % false alarms to 1.3 %. **Detection after strong laundering is still only 54–60 %.** A forger who
 accepts a visibly degraded tile escapes about 4 times in 10. Under the threat model, the defence for that case is the
 provenance path: a laundered tile no longer matches its seal, and an unsigned, degraded tile is UNVERIFIED and held,
-not paid.
+not accepted.
 
 ### 6.7 Small forgeries
 
@@ -590,6 +593,24 @@ alike). A Stable Diffusion blob of the same size is caught more often (58 % by p
 never saw SD in training. Below roughly
   100 px of synthesized content, the forensic path alone is not a reliable defence.
 - That is the case the provenance path exists for: any edit of a sealed tile, even one pixel, changes its block hash.
+
+**Detection vs region size (p2e).** All 8,400 benchmark forgeries of every family (normal and small sets), grouped by
+the area actually edited:
+
+| Edited area | ≈ side | Cases | Caught at 5 % | Caught at 1 % |
+|---|---|---|---|---|
+| < 16 px | < 4 px | 96 | 30.2 % | 24.0 % |
+| 16–35 px | 4–6 px | 730 | 76.6 % | 65.2 % |
+| 36–63 px | 6–8 px | 961 | 65.8 % | 52.0 % |
+| 64–143 px | 8–12 px | 1,475 | 80.7 % | 64.5 % |
+| 144–255 px | 12–16 px | 1,288 | 93.9 % | 81.2 % |
+| 256–575 px | 16–24 px | 3,027 | 97.0 % | 88.3 % |
+| ≥ 576 px | ≥ 24 px | 823 | 98.5 % | 93.6 % |
+
+*Source: `report_v2/measured/region_size_p2e.json` (`region_size.py`, from `outputs_bench/p2e_full/scores.npz` and the
+benchmark masks).* The smallest reliable size on the forensic path alone is about **12×12 px (144 px)** for ≥ 90 %
+caught, and about 8×8 px for ≥ 80 %. The bins mix families (the 16–35 px bin is mostly small pastes, which are easy),
+so the curve is not perfectly monotonic.
 
 ### 6.8 Black-box evasion: an attacker who can query our score
 
@@ -668,9 +689,9 @@ Our response, in order:
    - p2f shows how fragile this is. Teaching the model that whole-tile requantization and laundering are benign (to
      cut false alarms) gave the attacker a lever: the attacker's mean requantization setting rose from 0.35 (p2e) to
      0.58 (p2f), and evasion doubled.
-3. **Operational mitigations** (not implemented yet). Do not show the raw score to claimants: the portal should return
+3. **Operational mitigations** (not implemented yet). Do not show the raw score to submitters: the receiver should return
    only the verdict. Rate-limit and log repeated near-identical submissions; the near-replay fingerprint already links
-   them. Hold UNVERIFIED tiles for a manual check instead of paying them.
+   them. Hold UNVERIFIED tiles for a manual check instead of accepting them.
 
 The provenance path is not affected by this attack: any post-processing of a signed tile breaks its seal.
 
@@ -696,23 +717,23 @@ The C2PA timestamp cases (43, 44, 47, 48) needed a network connection to the tim
 
 ### 6.10 Kill-chain simulation: a full attack over HTTP
 
-`tw/sim.py` runs a provider, a network and the claim portal as separate HTTP servers on the laptop. An attacker
-playbook walks the kill chain with real forgeries: water from a real lake tile spliced onto a dry field, seams
+`tw/sim.py` runs a provider, a network and the receiver as separate HTTP servers on the laptop. An attacker
+playbook walks the kill chain with real forgeries: water from a real lake tile spliced onto a dry crop tile, seams
 blurred. Each step is tagged with its MITRE ATT&CK / ATLAS technique.
 
 | Step | Technique | Verdict | Stopped at stage |
 |---|---|---|---|
-| Honest flood claim, signed tile | — | VERIFIED, **paid 25,000** | — |
+| Genuine signed tile | — | **VERIFIED**, accepted | — |
 | Tile swapped in transit, genuine manifest kept | T1557, T1565.002 | TAMPERED (`CONTENT_EDITED`) | 4 |
 | Forgery uploaded with no manifest | T1565.001 | TAMPERED (score 0.9999) | 4 |
 | Signed with a home-made key claiming the hub's id | T1553 | REJECTED (`BAD_SIGNATURE`) | 3 |
 | Sensor-like noise added to evade, unsigned | AML.T0015 | TAMPERED | 4 |
 | Insider signs the forgery with the real key | T1552.004, T1078 | **SUSPECT** (valid seal, score 0.9999) | 5 |
 | Stolen key reused after the analyst revokes it | T1078 | REJECTED (`SIGNER_REVOKED`) | 6 |
-| Someone else's paid flood tile claimed again | T1565.001, T1657 | REJECTED (`REPLAY_CONTENT`) | 7 |
+| A genuine, already-accepted tile submitted again | T1565.001, T1657 | REJECTED (`REPLAY_CONTENT`) | 7 |
 | Same tile ±1 DN, re-signed under a new date | T1565.001, T1657 | REJECTED (`REPLAY_NEAR`) | 7 |
 
-*Source: `outputs_p2e/sim_run.json` (deployed p2e, 9 Dec; p2c gave identical verdicts, `outputs_p2c/sim_run.json`): attacker paid 0 in 7 attempts; the honest claimant was paid 25,000. The revocation
+*Source: `outputs_p2e/sim_run.json` (deployed p2e, 9 Dec; p2c gave identical verdicts, `outputs_p2c/sim_run.json`): 0 of 7 forgeries accepted; the genuine tile was accepted. The revocation
 in stage 6 is a manual analyst action.*
 
 The simulation's naive noise attack (step 5) did not evade the detector (score 0.99989). The score-guided attacker of
@@ -722,7 +743,7 @@ The simulation's naive noise attack (step 5) did not evade the detector (score 0
 
 Each verdict comes with an action (§3.5), a kill-chain stage, the reason codes, and, for analysts, the **Merkle block
 map** (which 8×8 blocks and bands changed), the **forgery heatmap** and the **six witness maps**. TAMPERED and REJECTED
-tiles are quarantined and the payout is blocked. SUSPECT tiles go to an analyst. UNVERIFIED tiles (no provenance,
+tiles are quarantined. SUSPECT tiles go to an analyst. UNVERIFIED tiles (no provenance,
 forensically clean) are held for a manual check by default. Only VERIFIED and PROCESSED tiles are registered in the
 ledger.
 
@@ -771,7 +792,7 @@ The fallback has three clear weaknesses:
 
 So the dashboard and batch CSV label every RGB result `RGB_FALLBACK (weaker evidence: 3 bands, no physics
 cross-checks)`, and an RGB-only tile can never be VERIFIED: with no manifest, the best it gets is UNVERIFIED. Our
-policy stays **"no bands, no trust"**. RGB evidence can raise an alarm but cannot clear a claim. Overall the fallback
+policy stays **"no bands, no trust"**. RGB evidence can raise an alarm but cannot clear a tile. Overall the fallback
 is still much better than the Phase 1 RGB baseline (AUC 0.892 against 0.710).
 
 ---
@@ -784,18 +805,20 @@ exception: it contacts the timestamp server, and signing falls back to no timest
 | Component | What it does | Code |
 |---|---|---|
 | Analyst service + dashboard | `start_app.bat` or `python -m tw.service` → <http://127.0.0.1:8013>, bound to 127.0.0.1 only. The model is loaded once. `POST /verify` takes a tile and an optional manifest and returns the verdict, action, kill-chain stage, block map, heatmap and witness maps. `POST /sign` returns a manifest, or with `c2pa=1` a C2PA-signed GeoTIFF with a timestamp. `POST /batch` runs a whole folder. `GET /health` reports status. Uploads go to a private temporary folder and are deleted after each request | `tw/service.py`, `tw/static/index.html` |
-| Live attack panel | The jury clicks on one of four real signed tiles to splice, copy-move, edit the visible bands, inpaint, or run LaMa on all 13 bands. They can optionally strip the manifest or turn on the double-claim ledger | `tw/service.py` (`/demo/*`) |
+| Live attack panel | The jury clicks on one of four real signed tiles to splice, copy-move, edit the visible bands, inpaint, or run LaMa on all 13 bands. They can optionally strip the manifest or turn on the replay ledger | `tw/service.py` (`/demo/*`) |
 | Kill-chain run | The "run the kill chain" button replays §6.10 | `tw/sim.py`, `/sim/run` |
+| Verification dashboard | `python -m tw.edge serve` → <http://127.0.0.1:8090>. One tile per key press (genuine, splice, Stable Diffusion repaint, replay, revoked key, unsigned): the image as received with the broken 8×8 blocks, the forensic heatmap, the verdict, and how we knew (each seal check, the score against the per-class 5 % threshold, the witnesses that fired hardest) | `tw/edge.py`, `tw/static/edge.html` |
 | Batch mode | `python -m tw.batch <folder>` writes `results.csv` with one row per file and `summary.md`. Columns: format, kind, shape, windows, seal, seal reasons, score, thresholds, verdict, action, stage, reject code, **c2pa** (state, signer, timestamp), ms. Nothing in the folder can stop the run: an internal error costs one row, not the run | `tw/batch.py` |
 | CLI | `python -m tw.cli keygen / sign / verify` (`.npy`, GeoTIFF; heatmap PNG output) | `tw/cli.py` |
 | Tests | 19 unit tests (14 input-adapter/batch, 5 service): `python -m unittest tests.test_io_batch tests.test_service` | `tests/` |
 
-Test results on the frozen code: `[[PENDING: unit-test run log on frozen code]]`.
+Test results on the frozen code (9 December 2026): **19/19** unit tests, **49/49** provenance self-test (§6.9) and
+**24/24** dashboard self-test (every attack on every demo tile). Logs: `outputs_p2e/logs/unittest.log`,
+`security_selftest.log`, `edge_selftest.log`.
 
 **Multi-window files.** The thresholds are calibrated for **one** 64×64 window. A file with *k* windows can therefore
 have up to *k* times the false-alarm rate, and `summary.md` says how many files were multi-window. A full-scene
-heatmap with a scene-level false-alarm correction is `[[PENDING: full-scene heatmap (sliding windows over a large
-Sentinel-2 crop)]]`.
+heatmap with a scene-level false-alarm correction (sliding windows over a large Sentinel-2 crop) is future work.
 
 ---
 
@@ -814,17 +837,17 @@ needed** for detection, verification or the RGB fallback. The GPU was used only 
 | Memory with the RGB fallback loaded (includes PyTorch) | 670 MB | same |
 | RGB fallback, one 64×64 image | 8.8 ms median (load 8.5 s) | same |
 | Model size: p2e detector / RGB U-Net | 5,907 KB / 1,858 KB | `outputs_p2e/train.json`, same |
-| Sign / verify intact / verify + localise tampered | **33.6 / 5.0 / 7.9 ms** (median of 20, one CPU thread) | `outputs/security_selftest.md` |
+| Sign / verify intact / verify + localise tampered | **12.0 / 1.9 / 3.1 ms** (median of 20, one CPU thread; frozen code, 9 Dec) | `outputs/security_selftest.md` |
 | Manifest size and overhead | 14,035 B for a 106,496 B tile: **13.2 %** | same |
 | Training p2c / p2e / LaMa fills (2,000) | 3,780 s (laptop) / 371 s (Kaggle CPU) / 4,495 s | `outputs_p2c/train.json`, `outputs_p2e/train.json`, `genfill_train_lama_all.log` |
 | Phase 1, for comparison | 159.5 ms per tile, 797 MB RSS, 1.4 MB model | `outputs/results.json` |
 
-The signing and verification times vary between runs on the same laptop: an earlier p2c self-test measured
-9.8 / 1.6 / 4.2 ms (`outputs_p2c/security_selftest.md`). Either way, provenance costs milliseconds against about
+The signing and verification times vary between runs on the same laptop: an earlier run measured 33.6 / 5.0 / 7.9 ms and the
+p2c self-test 9.8 / 1.6 / 4.2 ms (`outputs_p2c/security_selftest.md`). Either way, provenance costs milliseconds against about
 165 ms for forensics. The memory figures were taken with short read-only scripts (`report_v2/measured/memory_latency.py`,
 `speed_paired.py`), written next to this report. The service `/verify` latency has not been re-measured on p2e on an
 idle laptop: the 9 December runs were disturbed by background load (p2c itself measured 263–313 ms in them), so we
-report the paired in-process ratio instead. All costs will be re-measured on frozen code `[[PENDING: final cost table on frozen code (final model)]]`.
+report the paired in-process ratio instead. The costs above are on the frozen code; the `/verify` latency on p2e on an idle laptop is the one figure not re-measured.
 
 **Accessibility.** A no-install web dashboard that works offline, one-click start (`start_app.bat`), a batch CSV for
 non-programmers, and named reasons in plain words instead of bare scores. Three tiers of input are accepted: a full
@@ -841,12 +864,39 @@ The 20 held-out points and the first tie-break depend on patches we have not see
 |---|---|---|
 | Unknown file format | Format decided by content. `.npy`, 13-band TIFF, PNG and JPEG accepted; anything else is a named rejection | done (§3.1) |
 | RGB-only patches | RGB fallback with its own conformal threshold, labelled weaker evidence | done, measured (§7) |
-| Sizes other than 64×64 | 64×64 windows, file score = worst window | done; scene-level false-alarm correction pending |
-| Unknown generators | SD 1.5 never trained on, caught at 93.2 % (all bands) and 100 % (RGB + regression) | measured (§6.4) |
-| Overfitting to our own benchmark | Sealed `final` split (2,161 tiles) opened once, after the freeze; the bench code refuses to build it unless `TW_OPEN_FINAL=yes` | `[[PENDING: sealed final split results (opens after the 6 Dec freeze)]]` |
-| Real disasters raising false alarms | Real flood / burn-scar / cloud tiles from Copernicus, reported separately | `[[PENDING: real Copernicus flood scenes, false-alarm rate per event type]]` |
+| Sizes other than 64×64 | 64×64 windows, file score = worst window | done; scene-level false-alarm correction is future work |
+| Unknown generators | SD 1.5 never trained on, caught at 97.0 % (all bands, p2e) and 100 % (RGB + regression) | measured (§6.4) |
+| Overfitting to our own benchmark | Sealed `final` split (2,161 tiles) opened once, after the freeze; the bench code refuses to build it unless `TW_OPEN_FINAL=yes` | **done**: AUC 0.9948 against 0.9950 on the benchmark (§10.1) |
+| Real disasters raising false alarms | Real flood / burn-scar / cloud tiles from Copernicus, reported separately | not done: future work (§11) |
 | Score-guided evasion | Adversarial training (p2e deployed), full evasion test on 3 models | evaded within 10 queries: p2c 70 %, p2e 24 %; within 200: 94 % / 68 % (§6.8) |
-| Jury patch results | Batch mode produces one CSV row per patch | `[[PENDING: results on the jury's held-out patches]]` |
+| Jury patch results | Batch mode produces one CSV row per patch: `python -m tw.batch <folder>` | run on the day, on the jury's patches |
+
+### 10.1 The sealed final split
+
+The `final` split (2,161 source tiles, class-balanced, never used for training, thresholds or model choice) was opened
+once, on 9 December 2026, after the freeze and after p2e was chosen. We built the classical cases (`tw.bench build`), the
+small classical set (`tools/small_bench.py build final`) and LaMa fills on RGB and on all 13 bands (`tw.genfill`), then
+scored p2e once: **42,979 cases**. Stable Diffusion and small LaMa fills were not generated on this split,
+so the comparison covers the families both splits share.
+
+| | Benchmark split (400 tiles) | **Sealed final split (2,161 tiles)** |
+|---|---|---|
+| AUC, 8 classical families (95 % CI) | 0.9950 (0.9933–0.9965) | **0.9948** (0.9941–0.9955) |
+| Standard-scenario AUC | 0.9987 | **0.9983** |
+| False alarms at 5 % / 1 % (95 % CI at 5 %) | 3.0 % / 0.8 % (1.5 %–4.8 %) | **3.5 %** / 0.4 % (2.8 %–4.3 %) |
+| LaMa on all 13 bands, caught at 5 % | 85.5 % | **87.4 %** |
+| LaMa on RGB + regression, caught | 100.0 % | **100.0 %** |
+| Small classical forgeries, caught | 80.8 % | **81.1 %** |
+| Requantized clean tiles, false alarms | 11.7 % | 14.6 % |
+
+*Source: `report_v2/measured/final_split_p2e.json` (`final_split.py`, from `outputs_bench/p2e_final/scores.npz` and
+`outputs_bench/p2e_full/scores.npz`); run log `outputs_bench_p2e_final.log`.*
+
+Every figure on the sealed split is within the benchmark's confidence interval or better, so the benchmark results are
+not an artefact of tuning on it. Per land-cover class, with about 200 clean tiles each instead of 40, false alarms at
+the 5 % threshold are River 5.5 %, AnnualCrop 5.4 %, Pasture 5.0 %, Industrial 4.0 %, Highway 3.5 %, PermanentCrop 3.5 %, HerbaceousVegetation 3.4 %, Residential 3.3 %, Forest 1.2 %, SeaLake 1.2 %. The Highway figure of 10.8 % in §6.5 (p2c, 37 tiles) does not reproduce at this size;
+the highest classes, AnnualCrop and River, sit just above 5 %. The one regression that persists is requantized clean
+tiles (§6.3).
 
 ---
 
@@ -862,8 +912,9 @@ The 20 held-out points and the first tie-break depend on patches we have not see
 4. **Small edits.** Small pastes are still caught (97–100 %), but small in-scene synthesis is not: 50–59 % for small
    inpaint, generate and RGB-only edits, 31 % for 4–12 px LaMa blobs and 58 % for SD blobs on all bands (p2e, §6.7). The RGB fallback catches
    39–55 % of small fills, inpaints and copy-moves.
-5. **False alarms per class.** Highway 10.8 %, Industrial 5.6 % and River 5.9 % are above the 5 % target on about 40
-   tiles each. The RGB fallback is at 5.9 % overall.
+5. **False alarms per class.** On the benchmark (about 40 clean tiles per class, p2c) Highway reached 10.8 %. On the
+   sealed final split (about 200 per class, p2e) every class is at or below 5.5 % (AnnualCrop 5.4 %, River 5.5 %),
+   overall 3.5 %. The RGB fallback is at 5.9 % overall.
 6. **Benchmark realism.** All forgeries are ours, on EuroSAT patches resampled to 10 m. Native-resolution L1C products
    (plan D2), real disaster scenes and the jury's set are the true tests.
 7. **Copy-move localisation** is coarse (IoU 0.33): both source and target light up.
@@ -880,8 +931,8 @@ The 20 held-out points and the first tie-break depend on patches we have not see
 ## 12. Documentation and reproducibility
 
 **Environment.** Python 3.11, Windows 11. Pinned in `requirements.txt` (numpy 2.4.6, scikit-learn 1.9.1, OpenCV
-5.0.0.93, cryptography 50.0.2, FastAPI 0.165.0, …). GPU extras are in `requirements-gpu.txt`. `c2pa-python` (0.39.0
-in our environment) and `torch` (2.14.1, needed by the RGB fallback) are not in `requirements.txt` yet; see Appendix B.
+5.0.0.93, cryptography 50.0.2, FastAPI 0.165.0, …). GPU extras are in `requirements-gpu.txt`. `requirements.txt` also
+pins `c2pa-python` 0.39.0 (C2PA path), `requests` (verification dashboard) and the CPU `torch` 2.14.1 wheel (RGB fallback).
 Data goes in `TW_DATA` (default `D:/tw_data`), downloaded on first use from the EuroSAT-MS Hugging Face mirror.
 
 **Seeds.** splits 2026; benchmark 7; small benchmark 31; training 11; the bootstrap and the clone-witness projection
@@ -914,7 +965,7 @@ Stable Diffusion fills: `python tools\kaggle_sd.py export`, run the notebook on 
 
 **Official reference resources used.** EuroSAT (Sentinel-2) is the data. C2PA is the provenance model, implemented
 with `c2pa-python`. Forensically-style ELA and a PyOD-style isolation forest are our baselines (Phase 1, §4). The
-Copernicus Browser is the planned source of real disaster scenes (pending).
+Copernicus Browser is the planned source of real disaster scenes (future work).
 
 ---
 
@@ -929,7 +980,7 @@ Copernicus Browser is the planned source of real disaster scenes (pending).
 | `.npy` CLI, RGB rejected | Input adapter with named rejections; RGB U-Net fallback (AUC 0.892 against 0.710) |
 | C2PA-style JSON manifest | Official C2PA in GeoTIFF, ES256 chain, RFC 3161 time, revocation judged on trusted time; 42 → 49 self-test cases |
 | Demo script | Local service, dashboard, live attack panel, batch CSV, kill-chain simulation over HTTP |
-| Overall AUC 0.977, generate caught 33.5 % at 5 % | Overall AUC 0.9965, generate 98.0 %, LaMa-all 83.5 %, SD-all 93.2 % |
+| Overall AUC 0.977, generate caught 33.5 % at 5 % | Deployed p2e: AUC 0.995 on the 8 classical families, generate 98.5 %, LaMa-all 85.5 %, SD-all 97.0 % (p2c: 0.9965 overall, 98.0 %, 83.5 %, 93.2 %) |
 
 ---
 
@@ -938,27 +989,30 @@ Copernicus Browser is the planned source of real disaster scenes (pending).
 | Section | Files |
 |---|---|
 | Summary, §6.2, §6.3, §6.5, §6.6 | `outputs_bench/{p2a,p2a_all,p2b,p2b_gen,p2c,p2c_all,p2d,p2d_all}/bench.json`; `outputs_bench/p2c/policy.json`; `outputs/results.json` |
-| §2, §6.7 region sizes | `report_v2/measured/mask_sizes.json` (from `D:/tw_data/bench/bench/*meta.npz`) |
+| §2, §6.7 region sizes | `report_v2/measured/mask_sizes.json` (from `D:/tw_data/bench/bench/*meta.npz`); detection vs size: `report_v2/measured/region_size_p2e.json` |
 | §5.2 training | `outputs_p2{b,c,d,e,f}/train.json`, `outputs_p2f_local.log`, `outputs_p2c_train.log`, `outputs_p2d/train.log`, `outputs_p2a_run.log` |
 | §6.3, §6.7 p2e and p2f | `report_v2/measured/p2e_vs_p2c.json`, `report_v2/measured/p2f_compare.json` (from `outputs_bench/{p2c,p2e,p2f}_full/scores.npz`) |
+| §10.1 sealed final split | `report_v2/measured/final_split_p2e.json`, `outputs_bench/p2e_final/bench.json`, `outputs_bench_p2e_final.log` |
 | §6.8 evasion | `outputs_bench/p2c_evasion_smoke/evasion.json`, `outputs_bench/{p2c,p2e,p2f}_evasion/evasion.json` and `evasion_cases.json` |
-| §6.9 self-test, §9 provenance cost | `outputs/security_selftest.md`, `outputs_p2c/security_selftest.md` |
+| §6.9 self-test, §9 provenance cost, §8 tests | `outputs/security_selftest.md`, `outputs_p2c/security_selftest.md`, `outputs_p2e/logs/*.log` |
 | §6.10 simulation | `outputs_p2e/sim_run.json`, `outputs_p2e_sim.log` (p2c: `outputs_p2c/sim_run.json`, same verdicts) |
 | §7 RGB fallback | `outputs_rgb/rgb_bench.json`, `outputs_rgb/rgb_train.json`, `outputs_rgb.log` |
 | §9 latency and memory | `outputs_p2c/service_latency.json`, `outputs_p2d/service_latency.json`, `report_v2/measured/memory_latency_{p2c,p2e}.json`, `report_v2/measured/speed_paired.json` |
 | §4, §11 Phase 1 ablation and LOFO | `outputs/results.json`, `outputs/lofo.json` |
 | Figures | `report_v2/make_figs.py` → `report_v2/fig/*.png` |
 
-## Appendix B. Open items before submission
+## Appendix B. Status of the plan items
 
-- `[[PENDING: detection vs region size; smallest reliable size]]`.
-- `[[PENDING: real Copernicus flood scenes, false-alarm rate per event type]]`.
-- `[[PENDING: full-scene heatmap (sliding windows over a large Sentinel-2 crop)]]`.
-- `[[PENDING: sealed final split results (opens after the 6 Dec freeze)]]`.
-- `[[PENDING: results on the jury's held-out patches]]`.
-- `[[PENDING: ablation + leave-one-family-out re-run on p2e (plan A8)]]`.
-- `[[PENDING: final cost table on frozen code (final model)]]`.
-- `[[PENDING: unit-test run log on frozen code]]`.
-- Add `c2pa-python` and the CPU `torch` wheel to `requirements.txt` so a clean install runs the C2PA path and the RGB
-  fallback.
-- Fill in `[[TEAM NAME]]` and `[[MEMBERS]]`.
+Done for this submission (9 December 2026):
+- Detection vs region size, and the smallest reliable size (§6.7).
+- Sealed `final` split opened once, after the freeze, and scored with p2e (§10). AUC 0.9948 against 0.9950, false alarms 3.5 %.
+- Unit tests, provenance self-test and dashboard self-test re-run on the frozen code, with logs (§8).
+- `c2pa-python`, `requests` and the CPU `torch` wheel added to `requirements.txt`; a clean install from the tracked
+  files into a fresh virtual environment was checked (19/19 unit tests in the fresh environment; `start_app.bat` served the dashboard and ran the kill chain).
+
+Future work (not done, and not claimed anywhere in this report):
+- Real Copernicus flood, burn-scar and cloud scenes, with a false-alarm rate per event type.
+- Full-scene heatmap: sliding windows over a large Sentinel-2 crop, with a scene-level false-alarm correction.
+- Ablation and leave-one-family-out re-run on p2e (plan A8); the Phase 1 numbers stand for the Phase 1 model only.
+- Service `/verify` latency re-measured on p2e on an idle laptop (§9 gives the paired in-process ratio instead).
+- Results on the jury's held-out patches: produced on the day with `python -m tw.batch <folder>`.

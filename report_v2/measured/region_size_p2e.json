@@ -1,0 +1,105 @@
+{
+ "model": "p2e",
+ "source": "outputs_bench/p2e_full/scores.npz + bench masks",
+ "bins": [
+  {
+   "area_px": [
+    1,
+    15
+   ],
+   "approx_side_px": [
+    1.0,
+    3.9
+   ],
+   "cases": 96,
+   "caught_at_fpr5": 0.3021,
+   "caught_at_fpr1": 0.2396
+  },
+  {
+   "area_px": [
+    16,
+    35
+   ],
+   "approx_side_px": [
+    4.0,
+    5.9
+   ],
+   "cases": 730,
+   "caught_at_fpr5": 0.7658,
+   "caught_at_fpr1": 0.6521
+  },
+  {
+   "area_px": [
+    36,
+    63
+   ],
+   "approx_side_px": [
+    6.0,
+    7.9
+   ],
+   "cases": 961,
+   "caught_at_fpr5": 0.6576,
+   "caught_at_fpr1": 0.5203
+  },
+  {
+   "area_px": [
+    64,
+    143
+   ],
+   "approx_side_px": [
+    8.0,
+    12.0
+   ],
+   "cases": 1475,
+   "caught_at_fpr5": 0.8068,
+   "caught_at_fpr1": 0.6447
+  },
+  {
+   "area_px": [
+    144,
+    255
+   ],
+   "approx_side_px": [
+    12.0,
+    16.0
+   ],
+   "cases": 1288,
+   "caught_at_fpr5": 0.9387,
+   "caught_at_fpr1": 0.8121
+  },
+  {
+   "area_px": [
+    256,
+    575
+   ],
+   "approx_side_px": [
+    16.0,
+    24.0
+   ],
+   "cases": 3027,
+   "caught_at_fpr5": 0.9696,
+   "caught_at_fpr1": 0.8827
+  },
+  {
+   "area_px": [
+    576,
+    4096
+   ],
+   "approx_side_px": [
+    24.0,
+    64.0
+   ],
+   "cases": 823,
+   "caught_at_fpr5": 0.9854,
+   "caught_at_fpr1": 0.9356
+  }
+ ],
+ "smallest_area_caught_80pct_at_fpr5": [
+  64,
+  143
+ ],
+ "smallest_area_caught_90pct_at_fpr5": [
+  144,
+  255
+ ]
+}

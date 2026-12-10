@@ -1,0 +1,55 @@
+2026-12-09T18:00:14+01:00
+PASS  1 [stage -] authentic tile, intact: INTACT
+PASS  2 [stage 4] single-pixel edit B4(37,21) +1500 DN: TAMPERED CONTENT_EDITED
+PASS  3 [stage 4] 16x16 splice (all bands) at rows 16-31, cols 24-39: TAMPERED CONTENT_EDITED
+PASS  4 [stage -] pixel shuffle inside one block (mean-preserving): PROCESSED
+PASS  5 [stage 4] band reorder (B2<->B3): TAMPERED CONTENT_EDITED
+PASS  6 [stage 4] manifest of tile A presented with tile B: TAMPERED CONTENT_EDITED
+PASS  7 [stage -] requantization: +-1 DN noise: PROCESSED BENIGN_REPROCESSING
+PASS  8 [stage -] bit-depth reduction (LSB cleared): PROCESSED BENIGN_REPROCESSING
+PASS  9 [stage -] lossless re-save (zlib TIFF, HWC layout): INTACT
+PASS 10 [stage -] reflectance float round-trip (x/1e4 -> *1e4): INTACT
+PASS 11 [stage 3] manifest stripped: NO_MANIFEST MANIFEST_MISSING
+PASS 12 [stage 3] signature single bit-flip: REJECTED BAD_SIGNATURE
+PASS 13 [stage 3] claim date swapped, not re-signed: REJECTED BAD_SIGNATURE
+PASS 14 [stage 3] Merkle leaf edited to hide a change: REJECTED BAD_SIGNATURE
+PASS 15 [stage 3] re-signed by unknown key (rogue-99): REJECTED UNKNOWN_SIGNER
+PASS 16 [stage 3] rogue key claiming trusted key id: REJECTED BAD_SIGNATURE
+PASS 17 [stage 6] signed by revoked key: REJECTED SIGNER_REVOKED
+PASS 18 [stage 3] sign with wrong passphrase: key unseal refused
+PASS 19 [stage 3] algorithm downgrade (alg=none): REJECTED MANIFEST_MALFORMED
+PASS 20 [stage 7] replay same envelope twice: INTACT then REPLAY REPLAY_MANIFEST
+PASS 21 [stage 7] same pixels re-signed with new date (valid insider key): REPLAY REPLAY_CONTENT
+PASS 22 [stage 7] old tile +-1 DN, re-signed with new date (evades exact hash): REPLAY REPLAY_NEAR
+PASS 23 [stage 7] different scene signed later (no false replay): INTACT
+PASS 24 [stage 7] replay -> verdict policy: REJECTED
+PASS 25 [stage 3] wrong shape (13,64,48): REJECTED BAD_SHAPE
+PASS 26 [stage 3] wrong band count (12 bands): REJECTED BAD_SHAPE
+PASS 27 [stage 3] NaN injection (float32): REJECTED NON_FINITE
+PASS 28 [stage 3] Inf injection (float64): REJECTED NON_FINITE
+PASS 29 [stage 3] fractional DN injection (truncation collision): REJECTED NON_INTEGER
+PASS 30 [stage 3] out-of-range value (negative DN): REJECTED OUT_OF_RANGE
+PASS 31 [stage 3] out-of-range value (65535 DN): REJECTED OUT_OF_RANGE
+PASS 32 [stage 3] object array input: REJECTED BAD_DTYPE
+PASS 33 [stage 3] truncated / malformed manifest JSON: REJECTED MANIFEST_MALFORMED
+PASS 34 [stage 3] malformed base64 signature: REJECTED MANIFEST_MALFORMED
+PASS 35 [stage 3] truncated signature (5 bytes): REJECTED BAD_SIGNATURE
+PASS 36 [stage 3] manifest missing signer field: REJECTED MANIFEST_MALFORMED
+PASS 37 [stage 5] ledger tampering (edit / delete entry): clean=True edited=False deleted=False
+PASS 38 [stage 5] insider signs forged tile, high forensic score: seal=INTACT verdict=SUSPECT
+PASS 39 [stage -] authentic tile, low forensic score: seal=INTACT verdict=VERIFIED
+PASS 40 [stage 4] unsigned tile, high forensic score: seal=NO_MANIFEST verdict=TAMPERED
+PASS 41 [stage 4] reprocessed tile, mid forensic score: seal=PROCESSED verdict=SUSPECT
+PASS 42 [stage -] CLI keygen/sign/verify (.npy, env passphrase): rc=0 verdict=VERIFIED mode=seal-only
+PASS 43 [stage -] C2PA-signed GeoTIFF, trusted root + RFC 3161 timestamp: INTACT
+PASS 44 [stage 4] C2PA GeoTIFF: 16x16 splice written into the signed file: TAMPERED CONTENT_EDITED,C2PA_DATA_HASH_MISMATCH
+PASS 45 [stage 3] C2PA GeoTIFF re-signed by a rogue CA under the hub's key name: REJECTED C2PA_UNTRUSTED_SIGNER
+PASS 46 [stage 3] C2PA manifest stripped, forged pixels saved as plain GeoTIFF: no C2PA manifest -> NO_MANIFEST
+PASS 47 [stage 6] key revoked later: tile timestamped before revocation: INTACT SIGNED_BEFORE_REVOCATION
+PASS 48 [stage 6] stolen key used after revocation (fresh timestamp): REJECTED SIGNER_REVOKED
+PASS 49 [stage 6] key revoked, tile signed offline (no timestamp): REJECTED SIGNER_REVOKED
+
+cases per kill-chain stage: {'control (no attack)': 9, '3 Delivery': 22, '4 Exploitation': 7, '5 Installation': 2, '6 Command and control': 4, '7 Actions on objectives': 5}
+
+49/49 passed | sign 12.0 ms | verify 1.9 ms | tampered 3.1 ms | manifest 14035 B (13.2% of raw)
+report: outputs/security_selftest.md

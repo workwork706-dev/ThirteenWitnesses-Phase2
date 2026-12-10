@@ -1,14 +1,14 @@
 # Thirteen Witnesses: verifying Sentinel-2 evidence
 
-*TSYP14 Technical Challenge, Track 3 "Trust the Pixel". Final phase. Team [Team name]: [names].*
+*TSYP14 Technical Challenge, Track 3 "Trust the Pixel". Final phase. Team **3 Hours**: [names].*
 
 > **Fakes are made for human eyes. Satellites have thirteen.**
 > A Sentinel-2 tile is 13 spectral bands sensed at 10 m, 20 m and 60 m. Each band is an independent witness, bound to
 > the others by physics and by the sensor's geometry. A forger has to fool all thirteen at once.
 
-**Scenario.** A parametric crop-insurance payout is triggered by satellite evidence. A fraudster edits a healthy field
-to look flooded, or an insider signs a doctored tile, and the payout fires. Thirteen Witnesses stops that at the
-step where it happens and says which step it was.
+**What it does.** One Sentinel-2 tile in; out comes the verdict and how we knew: which seal check failed, which 8×8
+blocks changed, and which physical witnesses disagree. A forger who pastes a patch, clones, or lets an AI repaint the
+tile, or an insider who signs a doctored tile, is stopped at the step where it happens.
 
 ## Start the app
 
@@ -23,7 +23,9 @@ computer.
   action, the kill-chain stage where the file was stopped, the 8×8 blocks whose seal broke, the forgery heatmap and the
   six witness maps.
 - **Live attack:** click anywhere on one of four real signed tiles to splice, copy-move, edit the visible bands,
-  inpaint, or run LaMa AI inpainting on all 13 bands. Optionally strip the manifest or turn on the double-claim ledger.
+  inpaint, or run LaMa AI inpainting on all 13 bands. Optionally strip the manifest or turn on the replay ledger.
+- **Verification dashboard:** `python -m tw.edge serve`, then <http://127.0.0.1:8090>. Keys space and 1-5 send a
+  genuine tile or an attack; the screen shows the image, how we knew, and the verdict.
 - **A whole folder:** `python -m tw.batch <folder>` writes `results.csv` (one verdict per file) and `summary.md`.
 
 ## How it decides
@@ -55,7 +57,7 @@ computer.
 | 4 Exploitation | block hashes, witnesses | TAMPERED, SUSPECT |
 | 5 Installation | forensics on signed tiles, ledger only registers clean tiles | SUSPECT (valid seal, forged pixels) |
 | 6 Command and control | trust list revocation | SIGNER_REVOKED |
-| 7 Actions on objectives | payout blocked, replay ledger | REPLAY_* |
+| 7 Actions on objectives | quarantine, replay ledger | REPLAY_* |
 
 Stages 1 and 2 (reconnaissance, weaponization) happen on the attacker's machine; we cover them by building the same
 weapons first and training on them.
@@ -78,8 +80,11 @@ laptop CPU. Every number has a source file listed in the report.
 | Score-querying attacker, 280 forgeries: evaded within 10 / 200 queries | - | 70% / 94% | **24% / 68%** |
 | False alarms on requantized clean tiles (16, 64, 128 DN) | 45% | 5.0% | 11.7% |
 
+Sealed final split (2,161 tiles, opened once on 9 Dec after the freeze, 42,979 cases, p2e): AUC 0.9948 on the 8
+classical families (benchmark 0.9950), false alarms 3.5 % at the 5 % threshold, LaMa all-band caught 87.4 %.
+
 Provenance: 49/49 adversarial cases pass; manifest 14,035 B (13.2 % of the tile). Kill-chain simulation over HTTP:
-attacker paid 0 in 7 attempts, honest claim paid. Forensics: about 165-205 ms per 64x64 tile on the laptop CPU,
+0 of 7 forgeries accepted, the genuine tile verified. Forensics: about 165-205 ms per 64x64 tile on the laptop CPU,
 205 MB of memory with the model loaded.
 <!-- RESULTS:END -->
 
@@ -97,7 +102,8 @@ py -3.11 -m venv .venv
 set TW_DATA=D:/tw_data
 ```
 
-Optional, only to generate AI forgeries (LaMa) and run the LaMa live attack, on an NVIDIA GPU:
+Optional, only to generate AI forgeries (LaMa) and run the LaMa live attack, on an NVIDIA GPU (this replaces the CPU
+`torch` wheel from `requirements.txt` with the CUDA build):
 
 ```bat
 .venv\Scripts\pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu126

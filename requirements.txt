@@ -13,3 +13,8 @@ fastapi==0.165.0
 uvicorn==0.54.0
 python-multipart==0.0.34
 httpx==0.28.1
+requests==2.34.2
+c2pa-python==0.39.0
+# CPU build of PyTorch (the default wheel on Windows/macOS from PyPI); only the RGB fallback model needs it.
+# On Linux use:  pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+torch==2.14.1

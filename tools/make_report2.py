@@ -176,11 +176,11 @@ def main():
       "tagged with its technique. The dashboard plays the timeline (button \"Run the kill chain\").\n")
     SIM = load(f"outputs_{M}/sim_run.json")
     if SIM:
-        w("| Stage | Actor | Action | Technique | Verdict | Stopped at | Paid (TND) |\n|---|---|---|---|---|---|---|")
+        w("| Stage | Actor | Action | Technique | Verdict | Stopped at | Accepted |\n|---|---|---|---|---|---|---|")
         for e in SIM["events"]:
             w(f"| {e['stage'] or '—'} | {e['actor']} | {e['action']} | {'; '.join(e['techniques']) or '—'} | "
-              f"{e.get('verdict', '—')} | {e.get('stopped_at') or '—'} | {e['paid']:,} |")
-        w(f"\nPaid to the honest claimant: {SIM['honest_paid']:,} TND. Paid to the attacker: {SIM['attacker_paid']:,} TND "
+              f"{e.get('verdict', '—')} | {e.get('stopped_at') or '—'} | {'yes' if e.get('accepted', e.get('paid')) else 'no'} |")
+        w(f"\nGenuine tile accepted: {'yes' if SIM.get('honest_accepted', SIM.get('honest_paid')) else 'no'}. Forgeries accepted: {SIM.get('attacker_accepted', SIM.get('attacker_paid', 0))} "
           f"over {SIM['attempts']} attempts, stopped at stages {', '.join(map(str, SIM['stopped_at_stages']))}. "
           "Real: the tiles (Sentinel-2 via EuroSAT), the forgeries, every control. Simulated: the satellite link and "
           "the parties.\n")
