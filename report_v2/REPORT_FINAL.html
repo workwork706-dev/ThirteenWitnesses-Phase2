@@ -328,57 +328,53 @@ with the stage at which the file was stopped.</p>
   run. This is how the jury's held-out patches will be scored.</li>
 <li><code>python -m tw.cli keygen / sign / verify</code> covers single tiles, with a heatmap PNG output.</li>
 </ul>
-<h3>2.4 The chain on the table: hardware demo</h3>
-<p>Three ESP32 boards act out the whole chain live:</p>
-<pre><code> ESP32 #1 &quot;Sentinel-2 downlink&quot; --Wi-Fi--&gt; [attacker in the middle] --&gt; laptop ground station --&gt; ESP32 #2 payout gate
-   real 13-band tiles, sealed at          jury presses a button        seal checks + 13-band        servo, LEDs,
-   the source (Ed25519)                   on ESP32 #2                  forensics + verdict          buzzer, LCD
- ESP32-CAM &quot;field drone&quot;: photographs a printed map, sealed at capture
-</code></pre>
+<h3>2.4 Live verification demo</h3>
+<p><code>python -m tw.edge serve --emulate</code> opens a verification dashboard at <a href="http://localhost:8090">http://localhost:8090</a>. One key press sends one
+tile through the full chain, and the screen shows three things: the image as received, how we knew, and the verdict.
+A judge can press the keys.</p>
 <table>
 <thead>
 <tr>
-<th>Button</th>
-<th>What the attacker does in transit</th>
+<th>Key</th>
+<th>What the attacker does</th>
 <th>What stops it</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>HONEST</td>
-<td>nothing</td>
-<td>gate opens: seal intact, forensics clean</td>
+<td>Space</td>
+<td>nothing: a genuine tile, sealed at the source</td>
+<td><strong>VERIFIED</strong>: seal intact, bands agree</td>
 </tr>
 <tr>
-<td>SPLICE</td>
+<td>1</td>
 <td>pastes a real lake patch ("fake flood")</td>
-<td>the seal: changed 8×8 blocks shown in red; forensics also fires</td>
+<td>the seal: the broken 8×8 blocks shown in red; forensics also fires</td>
 </tr>
 <tr>
-<td>AI FILL</td>
-<td>replaces part of the tile with a Stable Diffusion fill</td>
+<td>2</td>
+<td>replaces part of the tile with a Stable Diffusion fill on all 13 bands</td>
 <td>the seal; forensics also fires</td>
 </tr>
 <tr>
-<td>REPLAY</td>
-<td>re-sends an older genuine, correctly signed transmission</td>
-<td>sequence number already used</td>
+<td>3</td>
+<td>re-sends an older, genuine, correctly signed tile</td>
+<td>the replay check</td>
 </tr>
 <tr>
-<td>STOLEN KEY</td>
+<td>4</td>
 <td>forges a tile and signs it with a stolen key</td>
 <td>the key was revoked before the signature arrived</td>
 </tr>
 <tr>
-<td>UNSIGNED</td>
-<td>legacy feed with no seal, plus an AI edit</td>
+<td>5</td>
+<td>sends an unsigned tile with an AI edit</td>
 <td>the 13-band forensic detector alone</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Only the honest pass opens the gate.</strong> Every button runs through the real verification code and the real detector;
-the dashboard self-test passes every attack on every demo tile (<strong>24/24</strong>). Without hardware,
-<code>python -m tw.edge serve --emulate</code> runs the same demo in a browser.</p>
+<p><strong>Only the genuine tile is accepted.</strong> Every key runs through the real verification code and the real detector; the
+dashboard self-test passes every attack on every demo tile (<strong>24/24</strong>).</p>
 <h3>2.5 Tested on the frozen code</h3>
 <p>On the frozen submission code: <strong>19/19</strong> unit tests, <strong>49/49</strong> provenance self-test cases, <strong>24/24</strong> dashboard
 self-test cases. A clean install into a fresh virtual environment was checked: the 19 tests pass and <code>start_app.bat</code>
@@ -1182,7 +1178,7 @@ standard; Forensically-style error-level analysis and a PyOD-style isolation for
 </tr>
 <tr>
 <td>A demo script</td>
-<td>Dashboard, live attack panel, batch mode, kill-chain simulation, hardware demo</td>
+<td>Dashboard, live attack panel, live verification demo, batch mode, kill-chain simulation</td>
 </tr>
 <tr>
 <td>AUC 0.977</td>

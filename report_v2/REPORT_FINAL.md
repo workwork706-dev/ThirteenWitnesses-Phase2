@@ -158,29 +158,23 @@ Uploading `01` twice returns REJECTED (`REPLAY_MANIFEST`) the second time.
   run. This is how the jury's held-out patches will be scored.
 - `python -m tw.cli keygen / sign / verify` covers single tiles, with a heatmap PNG output.
 
-### 2.4 The chain on the table: hardware demo
+### 2.4 Live verification demo
 
-Three ESP32 boards act out the whole chain live:
+`python -m tw.edge serve --emulate` opens a verification dashboard at <http://localhost:8090>. One key press sends one
+tile through the full chain, and the screen shows three things: the image as received, how we knew, and the verdict.
+A judge can press the keys.
 
-```
- ESP32 #1 "Sentinel-2 downlink" --Wi-Fi--> [attacker in the middle] --> laptop ground station --> ESP32 #2 payout gate
-   real 13-band tiles, sealed at          jury presses a button        seal checks + 13-band        servo, LEDs,
-   the source (Ed25519)                   on ESP32 #2                  forensics + verdict          buzzer, LCD
- ESP32-CAM "field drone": photographs a printed map, sealed at capture
-```
-
-| Button | What the attacker does in transit | What stops it |
+| Key | What the attacker does | What stops it |
 |---|---|---|
-| HONEST | nothing | gate opens: seal intact, forensics clean |
-| SPLICE | pastes a real lake patch ("fake flood") | the seal: changed 8×8 blocks shown in red; forensics also fires |
-| AI FILL | replaces part of the tile with a Stable Diffusion fill | the seal; forensics also fires |
-| REPLAY | re-sends an older genuine, correctly signed transmission | sequence number already used |
-| STOLEN KEY | forges a tile and signs it with a stolen key | the key was revoked before the signature arrived |
-| UNSIGNED | legacy feed with no seal, plus an AI edit | the 13-band forensic detector alone |
+| Space | nothing: a genuine tile, sealed at the source | **VERIFIED**: seal intact, bands agree |
+| 1 | pastes a real lake patch ("fake flood") | the seal: the broken 8×8 blocks shown in red; forensics also fires |
+| 2 | replaces part of the tile with a Stable Diffusion fill on all 13 bands | the seal; forensics also fires |
+| 3 | re-sends an older, genuine, correctly signed tile | the replay check |
+| 4 | forges a tile and signs it with a stolen key | the key was revoked before the signature arrived |
+| 5 | sends an unsigned tile with an AI edit | the 13-band forensic detector alone |
 
-**Only the honest pass opens the gate.** Every button runs through the real verification code and the real detector;
-the dashboard self-test passes every attack on every demo tile (**24/24**). Without hardware,
-`python -m tw.edge serve --emulate` runs the same demo in a browser.
+**Only the genuine tile is accepted.** Every key runs through the real verification code and the real detector; the
+dashboard self-test passes every attack on every demo tile (**24/24**).
 
 ### 2.5 Tested on the frozen code
 
@@ -609,7 +603,7 @@ standard; Forensically-style error-level analysis and a PyOD-style isolation for
 | Generated fill caught 30 %; LaMa all-band 24 % | 98.5 %; 85.5 %; Stable Diffusion (unseen) 97.0 % |
 | C2PA-style JSON manifest | Official C2PA in GeoTIFF, ES256 chain, RFC 3161 time, revocation on trusted time; 49 self-test cases |
 | `.npy` only, RGB rejected | Any format by content, named rejections, RGB fallback |
-| A demo script | Dashboard, live attack panel, batch mode, kill-chain simulation, hardware demo |
+| A demo script | Dashboard, live attack panel, live verification demo, batch mode, kill-chain simulation |
 | AUC 0.977 | **0.995**, confirmed at **0.9948** on 2,161 sealed tiles |
 
 ---
