@@ -1,6 +1,6 @@
 # Thirteen Witnesses: verifying Sentinel-2 evidence
 
-*TSYP14 Technical Challenge, Track 3 "Trust the Pixel". Final phase. Team **3 Hours**: [names].*
+*TSYP14 Technical Challenge, Track 3 "Trust the Pixel". Final phase. Team **3 Hours**: Dhia Zrelli, Sarah Farjallah.*
 
 > **Fakes are made for human eyes. Satellites have thirteen.**
 > A Sentinel-2 tile is 13 spectral bands sensed at 10 m, 20 m and 60 m. Each band is an independent witness, bound to

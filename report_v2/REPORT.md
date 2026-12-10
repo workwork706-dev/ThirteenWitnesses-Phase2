@@ -3,7 +3,7 @@
 **Final-phase technical report.** TSYP14 Technical Challenge "Ground Truth Under Attack: Securing the Earth Observation
 Chain", Track 3 "Trust the Pixel".
 
-Team: **3 Hours** · Members: [[MEMBERS]] · Status of this document: submission version, 9 December 2026. Every number comes from a result file in the
+Team: **3 Hours** · Members: Dhia Zrelli, Sarah Farjallah · Status of this document: submission version, 9 December 2026. Every number comes from a result file in the
 repository, and each table names its file. What we did not do is stated as such and listed as future work (§11,
 Appendix B).
 

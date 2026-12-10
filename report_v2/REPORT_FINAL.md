@@ -5,7 +5,7 @@
 **TSYP14 Technical Challenge "Ground Truth Under Attack: Securing the Earth Observation Chain" · Track 3 "Trust the
 Pixel" · Final-phase report**
 
-Team **3 Hours** · Members: Dhia zrelli , Sarah farjallah  · 10 December 2026
+Team **3 Hours** · Members: Dhia Zrelli, Sarah Farjallah · 10 December 2026
 
 > **Fakes are made for human eyes. Satellites have thirteen.**
 
