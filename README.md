@@ -68,9 +68,9 @@ the sample tile, the wrong band order raised the score from 0.06 to 0.31 and the
   bands gives fewer witnesses, and RGB gives almost none (AUC 0.892 against 0.995).
 - **It is the reference data of this track** (EuroSAT-MS), free and open, global, calibrated (L1C), and archived
   since 2015, so every result here can be reproduced by anyone.
-- **Building on the strongest sensor makes the others easier, not harder.** Every part of the pipeline except the
-  witness models is sensor-agnostic: the seal hashes any pixel grid with any number of bands; the attack generators,
-  the two boosters and the conformal calibration are the same code. Moving to another sensor is the same recipe on
+- **Building on the strongest sensor makes the others easier, not harder.** The attack generators, the two boosters,
+  the conformal calibration and the verdict policy are sensor-agnostic code. The seal's design (a hash per band, a
+  Merkle tree over 8×8 blocks) does not depend on the band count, but today's code is set to 13 bands. Moving to another sensor is the same recipe on
   its tiles: (1) read its band list, pixel sizes and noise; (2) re-fit the witnesses on its clean tiles; (3) forge
   with our attack code; (4) train both boosters on disjoint tiles; (5) calibrate the thresholds per land-cover class.
   A sensor with fewer bands is a subset of this problem: its witnesses are a subset of ours. Not measured on another

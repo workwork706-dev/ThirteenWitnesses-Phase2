@@ -153,9 +153,10 @@ We built and measured everything on **Sentinel-2 L1C** on purpose:
   there are fewer witnesses: on RGB alone our fallback reaches AUC 0.892 against 0.995 on 13 bands (§7).
 - **It is the track's reference data** (EuroSAT-MS), and it is free, global, radiometrically calibrated at L1C and
   archived since 2015. Anyone can reproduce our numbers and test with their own tiles.
-- **The strongest sensor is the right place to build the recipe.** Only the witness models encode Sentinel-2. The
-  input adapter, the seal (it hashes any pixel grid with any band count), the attack generators, the two boosters and
-  the conformal calibration are sensor-agnostic code. Moving to another sensor is the same five steps on its tiles:
+- **The strongest sensor is the right place to build the recipe.** Only the witness models encode Sentinel-2's
+  physics. The attack generators, the two boosters, the conformal calibration and the verdict policy are
+  sensor-agnostic code. The seal's design (a hash per band, a Merkle tree over 8×8 blocks) does not depend on the band
+  count, but today's code and the input adapter are set to 13 bands. Moving to another sensor is the same five steps on its tiles:
 
   | Step | What changes for a new sensor |
   |---|---|
