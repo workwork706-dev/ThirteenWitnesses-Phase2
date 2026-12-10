@@ -128,6 +128,54 @@ computer.
 Stages 1 and 2 (reconnaissance, weaponization) happen on the attacker's machine; we cover them by building the same
 weapons first and training on them.
 
+## Security: signing, trusted time and the kill chain
+
+**How a tile is signed at the source** (`tw/provenance.py`, `tw/c2pa_seal.py`):
+
+1. A **manifest** is built: the claim (source, acquisition time, tile id, processing steps), a SHA-256 hash of the
+   tile and of each of the 13 bands, a **Merkle root over 8×8 blocks** per band (to say *where* pixels changed), and a
+   **robust fingerprint** (the mean of each 8×8 block, to tell a benign re-encoding from an edit).
+2. The canonical JSON is signed with **Ed25519**. The key is encrypted with a passphrase (scrypt/AES): a software
+   trust anchor, as the rules allow.
+3. For GeoTIFF, the manifest travels inside an official **C2PA** manifest (ES256 certificate under a local test CA)
+   with an **RFC 3161 timestamp** from a public timestamp authority.
+
+C2PA and our envelope do different jobs. C2PA binds the whole file, names the signer and proves *when* it was signed.
+Our envelope says *which band and which 8×8 block* changed, and whether the change was benign.
+
+**How it is checked on arrival, in this order:** input checks (named rejections) → manifest schema and algorithm (no
+`alg=none` downgrade) → signer in the trust list and not revoked → signature → content and band hashes → changed
+blocks → fingerprint (PROCESSED or TAMPERED) → replay ledger. The first check that fails names the reason. The
+forensic detector runs on every tile anyway, so a valid seal never silences it: an insider who signs a forgery with a
+real key gets **SUSPECT**.
+
+**Keys, revocation and replay.** The trust list keeps each key's status and revocation time. With the trusted
+timestamp, revoking a stolen key does not void the honest tiles it signed earlier (`SIGNED_BEFORE_REVOCATION`); a tile
+signed after the revocation is rejected (`SIGNER_REVOKED`). The replay ledger is append-only and hash-chained; it
+catches the same manifest again (`REPLAY_MANIFEST`), the same pixels re-signed (`REPLAY_CONTENT`) and the same scene
+nudged by a few DN and re-signed (`REPLAY_NEAR`). Only clean tiles are registered, so a forgery never becomes a
+reference.
+
+**Threat model (STRIDE).**
+
+| Threat | In this chain | Our control |
+|---|---|---|
+| Spoofing | a tile claims an origin or a signer it never had | Ed25519 / C2PA signature, trust list |
+| Tampering | pixel edits | band hashes, 8×8 block map, six witnesses |
+| Repudiation | no record of who signed what, when | signed manifest, RFC 3161 time, hash-chained ledger |
+| Information disclosure | not a concern for public imagery | keys never leave the machine |
+| Denial of service | malformed files, floods of false alarms | named rejections, size limits, calibrated thresholds |
+| Elevation of privilege | an insider re-signing forgeries, a stolen key | forensics on signed tiles (SUSPECT), revocation |
+
+**Tested, not assumed.** The provenance self-test attacks the chain at every stage: **49/49** cases pass (40 attacks,
+9 clean controls; `outputs/security_selftest.md`). The kill-chain simulation (`python -m tw.sim`, or "Run the kill
+chain" in the app) runs a provider, a network and a receiver as separate HTTP servers, and an attacker who escalates
+through the stages, each step tagged with its MITRE ATT&CK / ATLAS technique. Result: the genuine tile is verified,
+7 forgeries are stopped at stages 3, 4, 5, 6 and 7, and none is accepted (`outputs_p2e/sim_run.json`).
+
+Limits: the PKI is a local test PKI, the trust anchor is software (no HSM yet), and revocation is a manual analyst
+action. Full detail: report §1.4–1.5, §3.2–3.5, §6.9–6.11.
+
 ## Results
 
 <!-- RESULTS:START -->
