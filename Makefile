@@ -1,6 +1,6 @@
 PY ?= python
 
-.PHONY: setup data eval lofo figures selftest demo report all quick
+.PHONY: setup data eval lofo figures selftest demo all quick
 
 setup:
 	$(PY) -m pip install -r requirements.txt
@@ -23,14 +23,10 @@ figures:
 selftest:        ## provenance / trust-chain adversarial test cases
 	$(PY) -m tw.selftest --out outputs/security_selftest.md
 
-demo:            ## replayable crop-insurance fraud demo -> outputs/demo/index.html
+demo:            ## replayable seal x forensics demo -> outputs/demo/index.html
 	$(PY) -m tw.demo --out outputs/demo
 
-report:          ## fill report/REPORT.md + README numbers from outputs/, then render report/REPORT.pdf (Chrome/Edge headless)
-	$(PY) -m tw.fill_report
-	$(PY) -m tw.make_pdf
-
-all: data eval lofo figures selftest demo report
+all: data eval lofo figures selftest demo
 
 test:            ## input adapter, batch mode and service tests
 	$(PY) -m unittest tests.test_io_batch tests.test_service

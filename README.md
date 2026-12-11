@@ -174,7 +174,7 @@ through the stages, each step tagged with its MITRE ATT&CK / ATLAS technique. Re
 7 forgeries are stopped at stages 3, 4, 5, 6 and 7, and none is accepted (`outputs_p2e/sim_run.json`).
 
 Limits: the PKI is a local test PKI, the trust anchor is software (no HSM yet), and revocation is a manual analyst
-action. Full detail: report §1.4–1.5, §3.2–3.5, §6.9–6.11.
+action. Full detail: report chapters 3 (threat model, STRIDE, kill chain), 5 (provenance) and 11 (security results).
 
 ## Results
 
@@ -202,9 +202,9 @@ Provenance: 49/49 adversarial cases pass; manifest 14,035 B (13.2 % of the tile)
 205 MB of memory with the model loaded.
 <!-- RESULTS:END -->
 
-Final-phase report: [`report_v2/REPORT.md`](report_v2/REPORT.md) ([PDF](report_v2/REPORT.pdf)): threat model,
-architecture, results per attack, false alarms, laundering, small forgeries, evasion, limitations. Phase 1 report:
-[`report/REPORT.md`](report/REPORT.md). Provenance self-test: `outputs/security_selftest.md`.
+Final report: [`report/Thirteen_Witnesses_Report.pdf`](report/Thirteen_Witnesses_Report.pdf): threat model,
+architecture, cybersecurity and AI components, results per attack, false alarms, laundering, small forgeries,
+evasion, limitations. Provenance self-test: `outputs/security_selftest.md`.
 
 ## Install
 
@@ -249,7 +249,7 @@ python -m unittest tests.test_io_batch tests.test_service
 ```
 
 p2e was trained on a Kaggle CPU notebook (`python tools\kaggle_p2e.py`, 371 s); on this laptop the same command takes
-about 2 h. Earlier models (p2a-p2d, p2f) and their comparison are in the report, §5.2 and §6.3.
+about 2 h. Earlier models (p2a-p2d, p2f) and their comparison are in the report, sections 8.5 and 10.3.
 
 The same steps are `make` targets (`make splits genfill train2 bench test app`). Stable Diffusion forgeries are made on
 Kaggle (2×T4): `python tools\kaggle_sd.py export`, run `tw_sd_fill.ipynb`, then `python tools\kaggle_sd.py import sd_out.npz`.

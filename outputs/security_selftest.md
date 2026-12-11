@@ -40,7 +40,7 @@
 | 21 | 7 | same pixels re-signed with new date (valid insider key) | REPLAY REPLAY_CONTENT | REPLAY REPLAY_CONTENT | PASS |  |
 | 22 | 7 | old tile +-1 DN, re-signed with new date (evades exact hash) | REPLAY REPLAY_NEAR | REPLAY REPLAY_NEAR | PASS |  |
 | 23 | 7 | different scene signed later (no false replay) | INTACT | INTACT | PASS |  |
-| 24 | 7 | replay -> verdict policy | REJECTED | REJECTED | PASS | quarantine; payout blocked |
+| 24 | 7 | replay -> verdict policy | REJECTED | REJECTED | PASS | quarantine |
 | 25 | 3 | wrong shape (13,64,48) | REJECTED BAD_SHAPE | REJECTED BAD_SHAPE | PASS |  |
 | 26 | 3 | wrong band count (12 bands) | REJECTED BAD_SHAPE | REJECTED BAD_SHAPE | PASS |  |
 | 27 | 3 | NaN injection (float32) | REJECTED NON_FINITE | REJECTED NON_FINITE | PASS |  |
@@ -59,16 +59,16 @@
 | 40 | 4 | unsigned tile, high forensic score | verdict TAMPERED | seal=NO_MANIFEST verdict=TAMPERED | PASS | forensic score 0.95 |
 | 41 | 4 | reprocessed tile, mid forensic score | verdict SUSPECT | seal=PROCESSED verdict=SUSPECT | PASS | forensic score 0.6 |
 | 42 | - | CLI keygen/sign/verify (.npy, env passphrase) | rc=0 VERIFIED | rc=0 verdict=VERIFIED mode=seal-only | PASS | keygen -> sign -> verify |
-| 43 | - | C2PA-signed GeoTIFF, trusted root + RFC 3161 timestamp | INTACT, C2PA Trusted, timestamped | INTACT | PASS | C2PA Trusted, signer c2pa-hub, timestamp 2026-12-09T17:00:18+00:00 |
-| 44 | 4 | C2PA GeoTIFF: 16x16 splice written into the signed file | TAMPERED, C2PA data hash mismatch | TAMPERED CONTENT_EDITED,C2PA_DATA_HASH_MISMATCH | PASS | C2PA Invalid, signer c2pa-hub, timestamp 2026-12-09T17:00:18+00:00 |
+| 43 | - | C2PA-signed GeoTIFF, trusted root + RFC 3161 timestamp | INTACT, C2PA Trusted, timestamped | INTACT | PASS | C2PA Trusted, signer c2pa-hub, timestamp 2026-12-11T22:00:16+00:00 |
+| 44 | 4 | C2PA GeoTIFF: 16x16 splice written into the signed file | TAMPERED, C2PA data hash mismatch | TAMPERED CONTENT_EDITED,C2PA_DATA_HASH_MISMATCH | PASS | C2PA Invalid, signer c2pa-hub, timestamp 2026-12-11T22:00:16+00:00 |
 | 45 | 3 | C2PA GeoTIFF re-signed by a rogue CA under the hub's key name | REJECTED C2PA_UNTRUSTED_SIGNER | REJECTED C2PA_UNTRUSTED_SIGNER | PASS | C2PA Valid, signer c2pa-hub, timestamp none |
 | 46 | 3 | C2PA manifest stripped, forged pixels saved as plain GeoTIFF | NO_MANIFEST | no C2PA manifest -> NO_MANIFEST | PASS | embedded manifest absent |
-| 47 | 6 | key revoked later: tile timestamped before revocation | INTACT SIGNED_BEFORE_REVOCATION | INTACT SIGNED_BEFORE_REVOCATION | PASS | C2PA Trusted, signer c2pa-hub, timestamp 2026-12-09T17:00:18+00:00 |
-| 48 | 6 | stolen key used after revocation (fresh timestamp) | REJECTED SIGNER_REVOKED | REJECTED SIGNER_REVOKED | PASS | C2PA Trusted, signer c2pa-hub, timestamp 2026-12-09T17:00:31+00:00 |
+| 47 | 6 | key revoked later: tile timestamped before revocation | INTACT SIGNED_BEFORE_REVOCATION | INTACT SIGNED_BEFORE_REVOCATION | PASS | C2PA Trusted, signer c2pa-hub, timestamp 2026-12-11T22:00:16+00:00 |
+| 48 | 6 | stolen key used after revocation (fresh timestamp) | REJECTED SIGNER_REVOKED | REJECTED SIGNER_REVOKED | PASS | C2PA Trusted, signer c2pa-hub, timestamp 2026-12-11T22:00:30+00:00 |
 | 49 | 6 | key revoked, tile signed offline (no timestamp) | REJECTED SIGNER_REVOKED | REJECTED SIGNER_REVOKED | PASS | C2PA Trusted, signer c2pa-hub, timestamp none |
 
 ## Cost (median of 20 runs, single CPU thread)
 
 | Sign (ms) | Verify intact (ms) | Verify + localise tampered (ms) | Manifest (bytes) | Raw tile (bytes) | Overhead |
 |---|---|---|---|---|---|
-| 12.0 | 1.9 | 3.1 | 14035 | 106496 | 13.2% |
+| 17.9 | 3.2 | 4.8 | 14035 | 106496 | 13.2% |
